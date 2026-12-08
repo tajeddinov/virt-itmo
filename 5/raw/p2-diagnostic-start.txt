@@ -1,0 +1,177 @@
+update VM 100: -freeze 1
+balloon: 2147483648
+ballooninfo:
+	actual: 2147483648
+	max_mem: 2147483648
+blockstat:
+	efidisk0:
+		account_failed: 1
+		account_invalid: 1
+		failed_flush_operations: 0
+		failed_rd_operations: 0
+		failed_unmap_operations: 0
+		failed_wr_operations: 0
+		failed_zone_append_operations: 0
+		flush_operations: 0
+		flush_total_time_ns: 0
+		invalid_flush_operations: 0
+		invalid_rd_operations: 0
+		invalid_unmap_operations: 0
+		invalid_wr_operations: 0
+		invalid_zone_append_operations: 0
+		rd_bytes: 0
+		rd_merged: 0
+		rd_operations: 0
+		rd_total_time_ns: 0
+		timed_stats:
+		unmap_bytes: 0
+		unmap_merged: 0
+		unmap_operations: 0
+		unmap_total_time_ns: 0
+		wr_bytes: 0
+		wr_highest_offset: 0
+		wr_merged: 0
+		wr_operations: 0
+		wr_total_time_ns: 0
+		zone_append_bytes: 0
+		zone_append_merged: 0
+		zone_append_operations: 0
+		zone_append_total_time_ns: 0
+	pflash0:
+		account_failed: 1
+		account_invalid: 1
+		failed_flush_operations: 0
+		failed_rd_operations: 0
+		failed_unmap_operations: 0
+		failed_wr_operations: 0
+		failed_zone_append_operations: 0
+		flush_operations: 0
+		flush_total_time_ns: 0
+		invalid_flush_operations: 0
+		invalid_rd_operations: 0
+		invalid_unmap_operations: 0
+		invalid_wr_operations: 0
+		invalid_zone_append_operations: 0
+		rd_bytes: 0
+		rd_merged: 0
+		rd_operations: 0
+		rd_total_time_ns: 0
+		timed_stats:
+		unmap_bytes: 0
+		unmap_merged: 0
+		unmap_operations: 0
+		unmap_total_time_ns: 0
+		wr_bytes: 0
+		wr_highest_offset: 0
+		wr_merged: 0
+		wr_operations: 0
+		wr_total_time_ns: 0
+		zone_append_bytes: 0
+		zone_append_merged: 0
+		zone_append_operations: 0
+		zone_append_total_time_ns: 0
+	scsi0:
+		account_failed: 1
+		account_invalid: 1
+		failed_flush_operations: 0
+		failed_rd_operations: 0
+		failed_unmap_operations: 0
+		failed_wr_operations: 0
+		failed_zone_append_operations: 0
+		flush_operations: 0
+		flush_total_time_ns: 0
+		invalid_flush_operations: 0
+		invalid_rd_operations: 0
+		invalid_unmap_operations: 0
+		invalid_wr_operations: 0
+		invalid_zone_append_operations: 0
+		rd_bytes: 0
+		rd_merged: 0
+		rd_operations: 0
+		rd_total_time_ns: 0
+		timed_stats:
+		unmap_bytes: 0
+		unmap_merged: 0
+		unmap_operations: 0
+		unmap_total_time_ns: 0
+		wr_bytes: 0
+		wr_highest_offset: 0
+		wr_merged: 0
+		wr_operations: 0
+		wr_total_time_ns: 0
+		zone_append_bytes: 0
+		zone_append_merged: 0
+		zone_append_operations: 0
+		zone_append_total_time_ns: 0
+	scsi1:
+		account_failed: 1
+		account_invalid: 1
+		failed_flush_operations: 0
+		failed_rd_operations: 0
+		failed_unmap_operations: 0
+		failed_wr_operations: 0
+		failed_zone_append_operations: 0
+		flush_operations: 0
+		flush_total_time_ns: 0
+		invalid_flush_operations: 0
+		invalid_rd_operations: 0
+		invalid_unmap_operations: 0
+		invalid_wr_operations: 0
+		invalid_zone_append_operations: 0
+		rd_bytes: 0
+		rd_merged: 0
+		rd_operations: 0
+		rd_total_time_ns: 0
+		timed_stats:
+		unmap_bytes: 0
+		unmap_merged: 0
+		unmap_operations: 0
+		unmap_total_time_ns: 0
+		wr_bytes: 0
+		wr_highest_offset: 0
+		wr_merged: 0
+		wr_operations: 0
+		wr_total_time_ns: 0
+		zone_append_bytes: 0
+		zone_append_merged: 0
+		zone_append_operations: 0
+		zone_append_total_time_ns: 0
+cpus: 1
+disk: 0
+diskread: 0
+diskwrite: 0
+maxdisk: 34359738368
+maxmem: 2147483648
+mem: 168595456
+memhost: 168595456
+name: TadzheddinovRamil
+netin: 0
+netout: 0
+nics:
+	tap100i0:
+		netin: 0
+		netout: 0
+pid: 4585
+pressurecpufull: 0
+pressurecpusome: 0
+pressureiofull: 0
+pressureiosome: 0
+pressurememoryfull: 0
+pressurememorysome: 0
+proxmox-support:
+	backup-access-api: 1
+	backup-fleecing: 1
+	backup-max-workers: 1
+	pbs-dirty-bitmap: 1
+	pbs-dirty-bitmap-migration: 1
+	pbs-dirty-bitmap-savevm: 1
+	pbs-library-version: 2.0.2 (594183eab9fa275f45dfff5dd15b16f150abd503)
+	pbs-masterkey: 1
+	query-bitmap-info: 1
+qmpstatus: prelaunch
+running-machine: virt-11.0+pve0
+running-qemu: 11.0.3
+serial: 1
+status: running
+uptime: 1
+vmid: 100

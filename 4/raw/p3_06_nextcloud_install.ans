@@ -1,0 +1,42 @@
+[1m[32mramil@lima-lxd[0m:[1m[34m~[0m$ lxc exec NextCloud -- apt-get update -qq
+[1m[32mramil@lima-lxd[0m:[1m[34m~[0m$ lxc exec NextCloud -- apt-get install -y -qq apache2 libapache2-mod-php php-sqlite3 php-gd php-curl ph
+p-mbstring php-intl php-xml php-zip php-bcmath php-gmp unzip wget > /dev/null
+[1m[32mramil@lima-lxd[0m:[1m[34m~[0m$ lxc exec NextCloud -- wget -q https://download.nextcloud.com/server/releases/latest.zip -O /tmp/nc.zip
+[1m[32mramil@lima-lxd[0m:[1m[34m~[0m$ lxc exec NextCloud -- sh -c "unzip -q /tmp/nc.zip -d /var/www/html && chown -R www-data:www-data /var/
+www/html/nextcloud"
+[1m[32mramil@lima-lxd[0m:[1m[34m~[0m$ lxc exec NextCloud -- ls /var/www/html/nextcloud
+3rdparty  REUSE.toml     config       dist        occ                package.json  robots.txt  version.php
+AUTHORS   apps           console.php  index.html  ocs                public.php    status.php
+COPYING   composer.json  core         index.php   ocs-provider       remote.php    themes
+LICENSES  composer.lock  cron.php     lib         package-lock.json  resources     updater
+[1m[32mramil@lima-lxd[0m:[1m[34m~[0m$
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

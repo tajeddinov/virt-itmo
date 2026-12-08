@@ -1,0 +1,44 @@
+xorriso 1.5.6 : RockRidge filesystem manipulator, libburnia project.
+
+xorriso : NOTE : Loading ISO image tree from LBA 0
+xorriso : UPDATE :    1639 nodes read in 1 seconds
+xorriso : NOTE : Detected El-Torito boot information which currently is set to be discarded
+Drive current: -indev '/var/lib/vz/template/iso/debian-13.7.0-arm64-netinst.iso'
+Media current: stdio file, overwriteable
+Media status : is written , is appendable
+Boot record  : El Torito , MBR cyl-align-all
+Media summary: 1 session, 356864 data blocks,  697m data, 19.6g free
+Volume id    : 'Debian 13.7.0 arm64 n'
+Drive current: -outdev '/var/lib/vz/template/iso/debian-13.7.0-arm64-lab5.iso'
+Media current: stdio file, overwriteable
+Media status : is blank
+Media summary: 0 sessions, 0 data blocks, 0 data, 19.6g free
+xorriso : WARNING : -volid text problematic as automatic mount point name
+xorriso : WARNING : -volid text does not comply to ISO 9660 / ECMA 119 rules
+xorriso : NOTE : Replayed 14 boot related commands
+xorriso : UPDATE :       1 files added in 1 seconds
+Added to ISO image: file '/boot/grub/grub.cfg'='/root/lab5-debian/grub.cfg'
+xorriso : UPDATE :       1 files added in 1 seconds
+Added to ISO image: file '/preseed.cfg'='/root/lab5-debian/preseed.cfg'
+xorriso : UPDATE :       1 files added in 1 seconds
+Added to ISO image: file '/lab5.pub'='/root/lab5-debian/lab5.pub'
+xorriso : NOTE : Copying to System Area: 32768 bytes from file '--interval:imported_iso:0s-15s:zero_mbrpt:/var/lib/vz/template/iso/debian-13.7.0-arm64-netinst.iso'
+libisofs: NOTE : Aligned image size to cylinder size by 500 blocks
+xorriso : UPDATE : Writing:      32768s    9.1%   fifo 100%  buf  50%
+xorriso : UPDATE : Writing:     245760s   68.4%   fifo  88%  buf  50%  448.7xD 
+ISO image produced: 358880 sectors
+Written to medium : 359040 sectors at LBA 32
+Writing to '/var/lib/vz/template/iso/debian-13.7.0-arm64-lab5.iso' completed successfully.
+
+xorriso : NOTE : Re-assessing -outdev '/var/lib/vz/template/iso/debian-13.7.0-arm64-lab5.iso'
+xorriso : NOTE : Loading ISO image tree from LBA 0
+xorriso : UPDATE :    1641 nodes read in 1 seconds
+xorriso : NOTE : Detected El-Torito boot information which currently is set to be replaced by new boot image
+Drive current: -dev '/var/lib/vz/template/iso/debian-13.7.0-arm64-lab5.iso'
+Media current: stdio file, overwriteable
+Media status : is written , is appendable
+Boot record  : El Torito , MBR cyl-align-all
+Media summary: 1 session, 356832 data blocks,  697m data, 18.9g free
+Volume id    : 'Debian 13.7.0 arm64 n'
+update VM 100: -agent enabled=1 -scsi1 local:iso/debian-13.7.0-arm64-lab5.iso,media=cdrom
+status: running

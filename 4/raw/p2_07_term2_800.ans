@@ -1,0 +1,14 @@
+[1m[32mramil@lima-lxd[0m:[1m[34m~[0m$ lxc config set Small limits.memory=150MiB
+[1m[32mramil@lima-lxd[0m:[1m[34m~[0m$ lxc config get Small limits.memory
+150MiB
+[1m[32mramil@lima-lxd[0m:[1m[34m~[0m$ lxc config set Small limits.memory=800MiB
+[1m[32mramil@lima-lxd[0m:[1m[34m~[0m$ lxc config get Small limits.memory
+800MiB
+[1m[32mramil@lima-lxd[0m:[1m[34m~[0m$ 
+
+
+
+
+
+
+

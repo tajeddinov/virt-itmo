@@ -1,0 +1,1533 @@
+<!DOCTYPE html>
+<html class="client-nojs" lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<title>Automated Installation - Proxmox VE</title>
+<script>(function(){var className="client-js";var cookie=document.cookie.match(/(?:^|; )wikidb_mw_mwclientpreferences=([^;]+)/);if(cookie){cookie[1].split('%2C').forEach(function(pref){className=className.replace(new RegExp('(^| )'+pref.replace(/-clientpref-\w+$|[^\w-]+/g,'')+'-clientpref-\\w+( |$)'),'$1'+pref+'$2');});}document.documentElement.className=className;}());RLCONF={"wgBreakFrames":false,"wgSeparatorTransformTable":["",""],"wgDigitTransformTable":["",""],"wgDefaultDateFormat":"dmy","wgMonthNames":["","January","February","March","April","May","June","July","August","September","October","November","December"],"wgRequestId":"69e0921bd8e7877d485475a1","wgCanonicalNamespace":"","wgCanonicalSpecialPageName":false,"wgNamespaceNumber":0,"wgPageName":"Automated_Installation","wgTitle":"Automated Installation","wgCurRevisionId":12642,"wgRevisionId":12642,"wgArticleId":1891,"wgIsArticle":true,"wgIsRedirect":false,"wgAction":"view","wgUserName":null,"wgUserGroups":["*"],"wgCategories":["HOWTO"],"wgPageViewLanguage":"en","wgPageContentLanguage":"en","wgPageContentModel":"wikitext","wgRelevantPageName":"Automated_Installation","wgRelevantArticleId":1891,"wgIsProbablyEditable":false,"wgRelevantPageIsProbablyEditable":false,"wgRestrictionEdit":[],"wgRestrictionMove":[],"wgCiteReferencePreviewsActive":true,"wgVisualEditor":{"pageLanguageCode":"en","pageLanguageDir":"ltr","pageVariantFallbacks":"en"},"wgEditSubmitButtonLabelPublish":false};
+RLSTATE={"site.styles":"ready","user.styles":"ready","user":"ready","user.options":"loading","ext.pygments":"ready","skins.vector.styles.legacy":"ready","ext.visualEditor.desktopArticleTarget.noscript":"ready","ext.CookieWarning.styles":"ready","oojs-ui-core.styles":"ready","oojs-ui.styles.indicators":"ready","mediawiki.widgets.styles":"ready","oojs-ui-core.icons":"ready"};RLPAGEMODULES=["ext.pygments.view","site","mediawiki.page.ready","mediawiki.toc","skins.vector.legacy.js","ext.visualEditor.desktopArticleTarget.init","ext.visualEditor.targetLoader","ext.CookieWarning"];</script>
+<script>(RLQ=window.RLQ||[]).push(function(){mw.loader.impl(function(){return["user.options@12s5i",function($,jQuery,require,module){mw.user.tokens.set({"patrolToken":"+\\","watchToken":"+\\","csrfToken":"+\\"});
+}];});});</script>
+<link rel="stylesheet" href="/mediawiki/load.php?lang=en&amp;modules=ext.CookieWarning.styles%7Cext.pygments%7Cext.visualEditor.desktopArticleTarget.noscript%7Cmediawiki.widgets.styles%7Coojs-ui-core.icons%2Cstyles%7Coojs-ui.styles.indicators%7Cskins.vector.styles.legacy&amp;only=styles&amp;skin=vector">
+<script async="" src="/mediawiki/load.php?lang=en&amp;modules=startup&amp;only=scripts&amp;raw=1&amp;skin=vector"></script>
+<meta name="ResourceLoaderDynamicStyles" content="">
+<link rel="stylesheet" href="/mediawiki/load.php?lang=en&amp;modules=site.styles&amp;only=styles&amp;skin=vector">
+<meta name="generator" content="MediaWiki 1.43.9">
+<meta name="robots" content="max-image-preview:standard">
+<meta name="format-detection" content="telephone=no">
+<meta name="viewport" content="width=1120">
+<link rel="search" type="application/opensearchdescription+xml" href="/mediawiki/rest.php/v1/search" title="Proxmox VE (en)">
+<link rel="EditURI" type="application/rsd+xml" href="https://pve.proxmox.com/mediawiki/api.php?action=rsd">
+<link rel="alternate" type="application/atom+xml" title="Proxmox VE Atom feed" href="/mediawiki/index.php?title=Special:RecentChanges&amp;feed=atom">
+</head>
+<body class="skin-vector-legacy mediawiki ltr sitedir-ltr mw-hide-empty-elt ns-0 ns-subject page-Automated_Installation rootpage-Automated_Installation skin-vector action-view"><div id="mw-page-base" class="noprint"></div>
+<div id="mw-head-base" class="noprint"></div>
+<div id="content" class="mw-body" role="main">
+	<a id="top"></a>
+	<div id="siteNotice"></div>
+	<div class="mw-indicators">
+	</div>
+	<h1 id="firstHeading" class="firstHeading mw-first-heading"><span class="mw-page-title-main">Automated Installation</span></h1>
+	<div id="bodyContent" class="vector-body">
+		<div id="siteSub" class="noprint">From Proxmox VE</div>
+		<div id="contentSub"><div id="mw-content-subtitle"></div></div>
+		<div id="contentSub2"></div>
+		
+		<div id="jump-to-nav"></div>
+		<a class="mw-jump-link" href="#mw-head">Jump to navigation</a>
+		<a class="mw-jump-link" href="#searchInput">Jump to search</a>
+		<div id="mw-content-text" class="mw-body-content"><div class="mw-content-ltr mw-parser-output" lang="en" dir="ltr"><p>This article documents the automated installation process of Proxmox projects like Proxmox VE.
+</p>
+<div class="toclimit-3"><div id="toc" class="toc" role="navigation" aria-labelledby="mw-toc-heading"><input type="checkbox" role="button" id="toctogglecheckbox" class="toctogglecheckbox" style="display:none" /><div class="toctitle" lang="en" dir="ltr"><h2 id="mw-toc-heading">Contents</h2><span class="toctogglespan"><label class="toctogglelabel" for="toctogglecheckbox"></label></span></div>
+<ul>
+<li class="toclevel-1 tocsection-1"><a href="#Introduction"><span class="tocnumber">1</span> <span class="toctext">Introduction</span></a></li>
+<li class="toclevel-1 tocsection-2"><a href="#Overview"><span class="tocnumber">2</span> <span class="toctext">Overview</span></a>
+<ul>
+<li class="toclevel-2 tocsection-3"><a href="#Assistant_Tool"><span class="tocnumber">2.1</span> <span class="toctext">Assistant Tool</span></a></li>
+<li class="toclevel-2 tocsection-4"><a href="#Answer_File_Format"><span class="tocnumber">2.2</span> <span class="toctext">Answer File Format</span></a></li>
+<li class="toclevel-2 tocsection-5"><a href="#Answer_File_Source"><span class="tocnumber">2.3</span> <span class="toctext">Answer File Source</span></a></li>
+</ul>
+</li>
+<li class="toclevel-1 tocsection-6"><a href="#Prepare_an_Installation_ISO"><span class="tocnumber">3</span> <span class="toctext">Prepare an Installation ISO</span></a>
+<ul>
+<li class="toclevel-2 tocsection-7"><a href="#Answer_included_in_the_ISO"><span class="tocnumber">3.1</span> <span class="toctext">Answer included in the ISO</span></a></li>
+<li class="toclevel-2 tocsection-8"><a href="#Answer_on_Separate_Partition"><span class="tocnumber">3.2</span> <span class="toctext">Answer on Separate Partition</span></a></li>
+<li class="toclevel-2 tocsection-9"><a href="#Answer_Fetched_via_HTTP"><span class="tocnumber">3.3</span> <span class="toctext">Answer Fetched via HTTP</span></a>
+<ul>
+<li class="toclevel-3 tocsection-10"><a href="#Certificate_Fingerprint_Matching"><span class="tocnumber">3.3.1</span> <span class="toctext">Certificate Fingerprint Matching</span></a></li>
+<li class="toclevel-3 tocsection-11"><a href="#Authorization_Token"><span class="tocnumber">3.3.2</span> <span class="toctext">Authorization Token</span></a></li>
+<li class="toclevel-3 tocsection-12"><a href="#Example"><span class="tocnumber">3.3.3</span> <span class="toctext">Example</span></a></li>
+</ul>
+</li>
+<li class="toclevel-2 tocsection-13"><a href="#Network_Booting_via_PXE"><span class="tocnumber">3.4</span> <span class="toctext">Network Booting via PXE</span></a></li>
+</ul>
+</li>
+<li class="toclevel-1 tocsection-14"><a href="#Answer_File_Format_2"><span class="tocnumber">4</span> <span class="toctext">Answer File Format</span></a>
+<ul>
+<li class="toclevel-2 tocsection-15"><a href="#Global_Section"><span class="tocnumber">4.1</span> <span class="toctext">Global Section</span></a></li>
+<li class="toclevel-2 tocsection-16"><a href="#Network_Section"><span class="tocnumber">4.2</span> <span class="toctext">Network Section</span></a>
+<ul>
+<li class="toclevel-3 tocsection-17"><a href="#Network_Interface_Name_Pinning"><span class="tocnumber">4.2.1</span> <span class="toctext">Network Interface Name Pinning</span></a>
+<ul>
+<li class="toclevel-4 tocsection-18"><a href="#Interface_Naming_Pinning_-_Mapping"><span class="tocnumber">4.2.1.1</span> <span class="toctext">Interface Naming Pinning - Mapping</span></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toclevel-2 tocsection-19"><a href="#Disk_Setup_Section"><span class="tocnumber">4.3</span> <span class="toctext">Disk Setup Section</span></a></li>
+<li class="toclevel-2 tocsection-20"><a href="#Post_Installation_Webhook_Section"><span class="tocnumber">4.4</span> <span class="toctext">Post Installation Webhook Section</span></a></li>
+<li class="toclevel-2 tocsection-21"><a href="#First_Boot_Hook_Section"><span class="tocnumber">4.5</span> <span class="toctext">First Boot Hook Section</span></a></li>
+<li class="toclevel-2 tocsection-22"><a href="#Answer_File_Validation"><span class="tocnumber">4.6</span> <span class="toctext">Answer File Validation</span></a></li>
+<li class="toclevel-2 tocsection-23"><a href="#Answer_file_format_changes"><span class="tocnumber">4.7</span> <span class="toctext">Answer file format changes</span></a></li>
+</ul>
+</li>
+<li class="toclevel-1 tocsection-24"><a href="#Filters"><span class="tocnumber">5</span> <span class="toctext">Filters</span></a>
+<ul>
+<li class="toclevel-2 tocsection-25"><a href="#Filter_Syntax"><span class="tocnumber">5.1</span> <span class="toctext">Filter Syntax</span></a></li>
+<li class="toclevel-2 tocsection-26"><a href="#Useful_Properties"><span class="tocnumber">5.2</span> <span class="toctext">Useful Properties</span></a></li>
+</ul>
+</li>
+<li class="toclevel-1 tocsection-27"><a href="#Post-installation_notification"><span class="tocnumber">6</span> <span class="toctext">Post-installation notification</span></a>
+<ul>
+<li class="toclevel-2 tocsection-28"><a href="#Meta_schema_information"><span class="tocnumber">6.1</span> <span class="toctext">Meta schema information</span></a></li>
+<li class="toclevel-2 tocsection-29"><a href="#Schema_changes"><span class="tocnumber">6.2</span> <span class="toctext">Schema changes</span></a></li>
+</ul>
+</li>
+<li class="toclevel-1 tocsection-30"><a href="#Helper_Tool"><span class="tocnumber">7</span> <span class="toctext">Helper Tool</span></a>
+<ul>
+<li class="toclevel-2 tocsection-31"><a href="#Inspecting_a_Prepared_ISO"><span class="tocnumber">7.1</span> <span class="toctext">Inspecting a Prepared ISO</span></a></li>
+</ul>
+</li>
+<li class="toclevel-1 tocsection-32"><a href="#Examples"><span class="tocnumber">8</span> <span class="toctext">Examples</span></a>
+<ul>
+<li class="toclevel-2 tocsection-33"><a href="#Answer_Files"><span class="tocnumber">8.1</span> <span class="toctext">Answer Files</span></a>
+<ul>
+<li class="toclevel-3 tocsection-34"><a href="#ZFS_Mirror_on_Samsung_Disks"><span class="tocnumber">8.1.1</span> <span class="toctext">ZFS Mirror on Samsung Disks</span></a></li>
+<li class="toclevel-3 tocsection-35"><a href="#Ext4_With_No_Swap_and_Data_LV_on_/dev/sda"><span class="tocnumber">8.1.2</span> <span class="toctext">Ext4 With No Swap and Data LV on /dev/sda</span></a></li>
+<li class="toclevel-3 tocsection-36"><a href="#ZFS_Mirror_With_Manual_Network_Config"><span class="tocnumber">8.1.3</span> <span class="toctext">ZFS Mirror With Manual Network Config</span></a></li>
+<li class="toclevel-3 tocsection-37"><a href="#Retrieving_FQDN_from_DHCP_with_domain_fallback"><span class="tocnumber">8.1.4</span> <span class="toctext">Retrieving FQDN from DHCP with domain fallback</span></a></li>
+<li class="toclevel-3 tocsection-38"><a href="#Retrieving_the_first-boot_executable_from_a_URL_during_installation"><span class="tocnumber">8.1.5</span> <span class="toctext">Retrieving the first-boot executable from a URL during installation</span></a></li>
+</ul>
+</li>
+<li class="toclevel-2 tocsection-39"><a href="#Serving_Answer_Files_via_HTTP"><span class="tocnumber">8.2</span> <span class="toctext">Serving Answer Files via HTTP</span></a>
+<ul>
+<li class="toclevel-3 tocsection-40"><a href="#Serving_a_Static_Answer_File_via_netcat"><span class="tocnumber">8.2.1</span> <span class="toctext">Serving a Static Answer File via netcat</span></a></li>
+<li class="toclevel-3 tocsection-41"><a href="#Serving_a_Static_Answer_File_via_Python"><span class="tocnumber">8.2.2</span> <span class="toctext">Serving a Static Answer File via Python</span></a></li>
+<li class="toclevel-3 tocsection-42"><a href="#Serving_Answer_Files_Depending_on_MAC_Address_via_Python"><span class="tocnumber">8.2.3</span> <span class="toctext">Serving Answer Files Depending on MAC Address via Python</span></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toclevel-1 tocsection-43"><a href="#Third_party_tools"><span class="tocnumber">9</span> <span class="toctext">Third party tools</span></a></li>
+<li class="toclevel-1 tocsection-44"><a href="#Troubleshooting"><span class="tocnumber">10</span> <span class="toctext">Troubleshooting</span></a></li>
+<li class="toclevel-1 tocsection-45"><a href="#Code_listings"><span class="tocnumber">11</span> <span class="toctext">Code listings</span></a>
+<ul>
+<li class="toclevel-2 tocsection-46"><a href="#System_information_POST_data"><span class="tocnumber">11.1</span> <span class="toctext">System information POST data</span></a></li>
+<li class="toclevel-2 tocsection-47"><a href="#Post-installation_webhook_JSON_example"><span class="tocnumber">11.2</span> <span class="toctext">Post-installation webhook JSON example</span></a></li>
+</ul>
+</li>
+</ul>
+</div>
+</div>
+<h2><span class="mw-headline" id="Introduction">Introduction</span></h2>
+<p>The automated installation method allows installing a Proxmox solution in an unattended manner. This enables you to fully automate the setup process on bare-metal. Once the installation is complete and the host has booted up, automation tools like Ansible can be used to further configure the installation.
+</p><p>The necessary options for the installer must be provided in an answer file. This file allows using filter rules to determine which disks and network cards should be used.
+</p><p>To use the automated installation, it is first necessary to choose a source from which the answer file is fetched from and then <a href="#Prepare_an_Installation_ISO">prepare an installation ISO</a> with that choice.
+</p><p>Once the ISO is prepared, its initial boot menu will show a new boot entry named "Automated Installation" which gets automatically selected after a 10-second timeout.
+</p>
+<h2><span class="mw-headline" id="Overview">Overview</span></h2>
+<h3><span class="mw-headline" id="Assistant_Tool">Assistant Tool</span></h3>
+<p>The <code>proxmox-auto-install-assistant</code> tool provides the <code>prepare-iso</code> sub-command which can be used to prepare a new enough, but otherwise standard ISO of a Proxmox project for automated installation. You will have to install it first:
+</p>
+<pre>apt install proxmox-auto-install-assistant</pre>
+<center>
+<table class="mbox" style="border: 1px solid var(--color-success, #177860); border-left-width: 5px; background: var(--background-color-success-subtle, #dff2eb); color: var(--color-base, #000); margin: 1rem">
+<tbody><tr>
+<td class="mbox-text" width="100%">ℹ️ <b>Note</b>:  The <code>xorriso</code> binary is required for preparing an ISO. On Debian-based systems, you can install it using <code>apt install xorriso</code>.
+</td></tr></tbody></table>
+</center>
+<p>See the help of the sub-command has more details: <code>proxmox-auto-install-assistant prepare-iso --help</code>.
+</p>
+<dl><dd><dl><dd><center></center></dd></dl></dd></dl>
+<table class="mbox" style="border: 1px solid var(--color-success, #177860); border-left-width: 5px; background: var(--background-color-success-subtle, #dff2eb); color: var(--color-base, #000); margin: 1rem">
+<tbody><tr>
+<td class="mbox-text" width="100%">ℹ️ <b>Note</b>: The <code>prepare-iso --partition-label</code> option is available starting with the following ISO releases: PVE 8.3-1, PBS 3.3-1
+</td></tr></tbody></table>
+
+<h3><span class="mw-headline" id="Answer_File_Format">Answer File Format</span></h3>
+<p>The answer file is a TOML-formatted configuration file that provides the basic configuration for a system, like the root password, the network configuration and the target root disk.
+</p><p>To allow the installation of systems with (for example) many disks and network devices, you can use filters to match on device properties, such as serial numbers, vendor, or other unique details like the MAC address of a network interface.
+</p><p>For more details about the schema and the possible filters, see the <a href="#Answer_File_Format_2">Answer File Format</a> section.
+</p>
+<h3><span class="mw-headline" id="Answer_File_Source">Answer File Source</span></h3>
+<p>There are several locations where the automatic installer can fetch an answer file from:
+</p>
+<ul><li>From the ISO directly</li>
+<li>Read from a separate partition, identified by the partition label</li>
+<li>Fetched through HTTP from the network
+<ul><li>The source URL can be pre-determined or queried from DNS or DHCP</li></ul></li></ul>
+<p>For now, you must choose exactly one source.
+</p>
+<h2><span class="mw-headline" id="Prepare_an_Installation_ISO">Prepare an Installation ISO</span></h2>
+<p>See the following for a more detailed description of the possible sources and examples on how to prepare a ISO with the different fetch-from modes.
+</p>
+<h3><span class="mw-headline" id="Answer_included_in_the_ISO">Answer included in the ISO</span></h3>
+<p>It is possible to prepare an ISO so that it includes an <code>answer.toml</code> directly, allowing you to have a unified medium for rolling out automatic installation.
+</p>
+<pre>proxmox-auto-install-assistant prepare-iso /path/to/source.iso --fetch-from iso --answer-file /path/to/answer.toml
+</pre>
+<h3><span class="mw-headline" id="Answer_on_Separate_Partition">Answer on Separate Partition</span></h3>
+<p>The ISO can also be prepared to search for an answer file called <code>answer.toml</code> on a separate partition/file system (for example, on a USB flash drive). In this mode, the automatic installer searches for a partition with a specific name, by default either <code>proxmox-ais</code> or <code>PROXMOX-AIS</code> (<b>A</b>utomated <b>I</b>nstallation <b>S</b>ource).
+</p>
+<pre>proxmox-auto-install-assistant prepare-iso /path/to/source.iso --fetch-from partition
+</pre>
+<p>The partition label for which the automatic installer should search for can be customized by passing the <code>--partition-label</code> parameter to <code>proxmox-auto-install-assistant</code>.
+</p>
+<pre>proxmox-auto-install-assistant prepare-iso /path/to/source.iso --fetch-from partition --partition-label YOURLABEL
+</pre>
+<p>Afterward, prepare the USB flash drive, for example on <code>/dev/sdX1</code>. You may then adapt and run the following commands as <code>root</code>:
+</p>
+<div class="mw-highlight mw-highlight-lang-bash mw-content-ltr" dir="ltr"><pre><span></span><span class="c1"># format as new vfat file system (DESTRUCTIVE!)</span>
+mkfs.vfat<span class="w"> </span>/dev/sdX1
+
+<span class="c1"># set the label</span>
+fatlabel<span class="w"> </span>/dev/sdX1<span class="w"> </span><span class="s2">&quot;PROXMOX-AIS&quot;</span><span class="w"> </span><span class="c1"># or &quot;YOURLABEL&quot;</span>
+
+<span class="c1"># mount the USB pen drive </span>
+mkdir<span class="w"> </span>/mnt/usb
+mount<span class="w"> </span>/dev/sdX1<span class="w"> </span>/mnt/usb
+
+<span class="c1"># copy over the answer file as &quot;answer.toml&quot;</span>
+cp<span class="w"> </span>my-prepared-answer.toml<span class="w"> </span>/mnt/usb/answer.toml
+
+<span class="c1"># unmount the USB pen drive</span>
+sync
+umount<span class="w"> </span>/mnt/usb
+</pre></div>
+<h3><span class="mw-headline" id="Answer_Fetched_via_HTTP">Answer Fetched via HTTP</span></h3>
+<p>To fetch the answer file via HTTP(S), the installer needs to know the URL. The URL may be provided via the following ways:
+</p>
+<ul><li>URL defined in the ISO</li>
+<li>as DHCP option (<code>250</code>)</li>
+<li>via a DNS TXT record
+<ul><li>The DNS TXT record needs to be located at <code>proxmox-auto-installer.{search domain}</code>, where <code>{search domain}</code> is the search domain provided by the DHCP server.</li></ul></li></ul>
+<dl><dd><dl><dd><center></center></dd></dl></dd></dl>
+<table class="mbox" style="border: 1px solid var(--color-success, #177860); border-left-width: 5px; background: var(--background-color-success-subtle, #dff2eb); color: var(--color-base, #000); margin: 1rem">
+<tbody><tr>
+<td class="mbox-text" width="100%">ℹ️ <b>Note</b>:  Fetching the fingerprint via DHCP or DNS records is only done if the same method is used to retrieve the URL!
+</td></tr></tbody></table>
+
+<p>The HTTP(S) POST request sends JSON data that can help to identify the physical machine and use that information to generate a custom answer file.
+A full example of the JSON data can be found under the code listing at <a href="#System_information_POST_data">System information POST data</a>.
+</p><p>The server may respond with the answer file either as <a rel="nofollow" class="external text" href="https://toml.io">TOML</a> or as JSON. The installer advertises both via the request's <code>Accept</code> header and prefers JSON, but a server that only serves TOML keeps working unchanged.
+</p>
+<h4><span class="mw-headline" id="Certificate_Fingerprint_Matching">Certificate Fingerprint Matching</span></h4>
+<p>It is possible to provide the 'SHA256' certificate fingerprint of the TLS certificate. This is useful in the following situations:
+</p>
+<ul><li>the URL is using an IP address instead of a FQDN</li>
+<li>a self-signed certificate is used which the installer does not trust</li>
+<li>added security by pinning the known certificate of the server</li></ul>
+<p>There are three ways to provide the 'SHA256' fingerprint to the installer:
+</p>
+<ul><li>Fingerprint defined in the ISO</li>
+<li>as a DHCP option (<code>251</code>)</li>
+<li>via a DNS TXT record
+<ul><li>The DNS TXT record must be located at <code>proxmox-auto-installer-cert-fingerprint.{search domain}</code>, where <code>{search domain}</code> is the search domain provided by the DHCP server.</li></ul></li></ul>
+<dl><dd><dl><dd><center></center></dd></dl></dd></dl>
+<table class="mbox" style="border: 1px solid var(--color-success, #177860); border-left-width: 5px; background: var(--background-color-success-subtle, #dff2eb); color: var(--color-base, #000); margin: 1rem">
+<tbody><tr>
+<td class="mbox-text" width="100%">ℹ️ <b>Note</b>:  Fetching the fingerprint via DHCP or DNS records is only done if the same method is used to retrieve the URL!
+</td></tr></tbody></table>
+
+<h4><span class="mw-headline" id="Authorization_Token">Authorization Token</span></h4>
+<p>If the answer server requires the installer to authenticate itself, for example when <a rel="nofollow" class="external text" href="https://pdm.proxmox.com/docs/">Proxmox Datacenter Manager</a> hands out per-host answer files, an authorization token can be embedded into the ISO:
+</p>
+<div class="mw-highlight mw-highlight-lang-bash mw-content-ltr" dir="ltr"><pre><span></span>proxmox-auto-install-assistant<span class="w"> </span>prepare-iso<span class="w"> </span>/path/to/source.iso<span class="w"> </span>--fetch-from<span class="w"> </span>http<span class="w"> </span>--url<span class="w"> </span><span class="s2">&quot;https://10.0.0.100/answer&quot;</span><span class="w"> </span>--answer-auth-token<span class="w"> </span><span class="s2">&quot;myhost:s3cr3t&quot;</span>
+</pre></div>
+<p>The token must be of the form <code>&lt;name&gt;:&lt;secret&gt;</code>. When set, the installer adds an <code>Authorization: Bearer &lt;name&gt;:&lt;secret&gt;</code> header to the HTTP POST request used to fetch the answer file.
+</p>
+<center>
+<table class="mbox" style="border: 1px solid var(--color-success, #177860); border-left-width: 5px; background: var(--background-color-success-subtle, #dff2eb); color: var(--color-base, #000); margin: 1rem">
+<tbody><tr>
+<td class="mbox-text" width="100%">ℹ️ <b>Note</b>:  The token is stored in plain text inside the prepared ISO and is visible to anyone with access to it. Treat the ISO accordingly.
+</td></tr></tbody></table>
+</center>
+<h4><span class="mw-headline" id="Example">Example</span></h4>
+<p>Similarly, it is possible to specify the URL from which the installer should fetch an answer file as well as the TLS certificate fingerprint. For example, to specify both: 
+</p>
+<div class="mw-highlight mw-highlight-lang-bash mw-content-ltr" dir="ltr"><pre><span></span>proxmox-auto-install-assistant<span class="w"> </span>prepare-iso<span class="w"> </span>/path/to/source.iso<span class="w"> </span>--fetch-from<span class="w"> </span>http<span class="w"> </span>--url<span class="w"> </span><span class="s2">&quot;https://10.0.0.100/get_answer/&quot;</span><span class="w"> </span>--cert-fingerprint<span class="w"> </span><span class="s2">&quot;04:42:97:27:F6:29:2F:9F:3D:7F:13:11:C8:E2:F5:5F:84:03:95:D9:F5:14:72:7C:9E:90:47:03:D2:96:2B:EC&quot;</span>
+</pre></div>
+<h3><span class="mw-headline" id="Network_Booting_via_PXE">Network Booting via PXE</span></h3>
+<p>Instead of writing the prepared ISO to a physical medium, you can boot the automatic installer over the network via <a rel="nofollow" class="external text" href="https://en.wikipedia.org/wiki/Preboot_Execution_Environment">PXE</a>. Pass <code>--pxe</code> to split the prepared image into the <code>vmlinuz</code> kernel and <code>initrd.img</code> files needed for network booting, instead of producing an ISO file. In this mode, <code>--output</code> must point to a <i>directory</i> to place the files in, rather than a file name.
+</p>
+<div class="mw-highlight mw-highlight-lang-bash mw-content-ltr" dir="ltr"><pre><span></span>proxmox-auto-install-assistant<span class="w"> </span>prepare-iso<span class="w"> </span>/path/to/source.iso<span class="w"> </span>--fetch-from<span class="w"> </span>http<span class="w"> </span>--url<span class="w"> </span><span class="s2">&quot;https://10.0.0.100/answer&quot;</span><span class="w"> </span>--pxe<span class="w"> </span>--output<span class="w"> </span>/srv/tftp/proxmox-auto/
+</pre></div>
+<p>To additionally generate a configuration snippet for a specific loader, pass <code>--pxe-loader</code>. Currently the only supported value is <code>ipxe</code>; specifying it implies <code>--pxe</code>.
+</p><p>The answer file is still retrieved according to the chosen <code>--fetch-from</code> mode. Fetching it <a href="#Answer_Fetched_via_HTTP">via HTTP</a> is the natural fit for a fully network-based provisioning workflow.
+</p>
+<h2><span class="mw-headline" id="Answer_File_Format_2">Answer File Format</span></h2>
+<p>The answer file is expected in <a rel="nofollow" class="external text" href="https://toml.io">TOML</a> format.
+</p><p>The following example shows an answer file with all possible sections. It uses the DHCP-provided network settings, network interface name pinning, and will use ZFS in a RAID-1 on disks <code>sda</code> and <code>sdb</code>. It also has a subscription key, a post-installation webhook and a first-boot hook configured:
+</p>
+<div class="mw-highlight mw-highlight-lang-toml mw-content-ltr" dir="ltr"><pre><span></span><span class="k">[global]</span>
+<span class="n">keyboard</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;de&quot;</span>
+<span class="n">country</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;at&quot;</span>
+<span class="n">fqdn</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;pveauto.testinstall&quot;</span>
+<span class="n">mailto</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;mail@no.invalid&quot;</span>
+<span class="n">timezone</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Europe/Vienna&quot;</span>
+<span class="n">root-password</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;12345678&quot;</span>
+<span class="n">root-ssh-keys</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="s2">&quot;ssh-ed25519 AAAA...&quot;</span>
+<span class="p">]</span>
+<span class="n">subscription-key</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;pve1c-0123456789&quot;</span>
+
+<span class="k">[network]</span>
+<span class="n">source</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;from-dhcp&quot;</span>
+
+<span class="k">[network.interface-name-pinning]</span>
+<span class="n">enabled</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span>
+
+<span class="k">[network.interface-name-pinning.mapping]</span>
+<span class="s2">&quot;24:8a:07:1e:05:bc&quot;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;lan0&quot;</span>
+<span class="s2">&quot;24:8a:07:1e:05:bd&quot;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;lan1&quot;</span>
+<span class="s2">&quot;b4:2e:99:ac:ad:b4&quot;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;mgmt&quot;</span>
+
+<span class="k">[disk-setup]</span>
+<span class="n">filesystem</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;zfs&quot;</span>
+<span class="n">zfs</span><span class="p">.</span><span class="n">raid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;raid1&quot;</span>
+<span class="n">disk-list</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;sda&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;sdb&quot;</span><span class="p">]</span>
+
+<span class="k">[post-installation-webhook]</span>
+<span class="n">url</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;https://my.endpoint.local/postinst&quot;</span>
+<span class="n">cert-fingerprint</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;AA:E8:CB:95:B1:...&quot;</span>
+<span class="n">auth-token</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;secret-token&quot;</span>
+
+<span class="k">[first-boot]</span>
+<span class="n">source</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;from-iso&quot;</span>
+<span class="n">ordering</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;before-network&quot;</span>
+</pre></div>
+<h3><span class="mw-headline" id="Global_Section">Global Section</span></h3>
+<p>This section contains the following keys:
+</p>
+<ul><li><code>keyboard</code> -- The keyboard layout with the following possible options:</li></ul>
+<pre> de de-ch dk en-gb en-us es fi fr fr-be fr-ca fr-ch hu is it jp lt mk nl no pl pt pt-br se si tr </pre>
+<ul><li><code>country</code> -- The country code in the two letter variant. For example, <code>at</code>, <code>us</code> or <code>fr</code>.</li>
+<li><code>fqdn</code> -- Specifies the fully-qualified domain name of the host or the method to retrieve it dynamically.
+<ul><li>If set to a string, it will be set as fully-qualified domain name of the target. The domain part will be used as the search domain.</li>
+<li>Alternatively, two sub keys are available. See also the <a href="#Retrieving_FQDN_from_DHCP_with_domain_fallback">example section</a> for a usage example.
+<ul><li><code>source</code> -- Must be set to <code>from-dhcp</code>. Retrieves the host name (option 12) and, if available, domain name (option 15) from the DHCP lease configuration. In this mode, the DHCP server must provide a host name, otherwise the installation will fail.</li>
+<li><code>domain</code> -- Fallback (search) domain name to use if the DHCP server does not provide one.</li></ul></li></ul></li>
+<li><code>mailto</code> -- The default email address for the user <code>root</code>.</li>
+<li><code>timezone</code> -- The timezone in <code>tzdata</code> format. For example, <code>Europe/Vienna</code> or <code>America/New_York</code>.</li>
+<li><code>root-password</code> -- The password for the <code>root</code> user.</li>
+<li><code>root-password-hashed</code> -- The pre-hashed password for the <code>root</code> user, which will be written verbatim to <code>/etc/passwd</code>. May be used instead of <code>root-password</code> and can be generated using the <a rel="nofollow" class="external text" href="https://packages.debian.org/bookworm/whois"><code>mkpasswd</code></a> tool, for example.</li>
+<li><code>root-ssh-keys</code> -- Optional. SSH public keys to add to the <code>authorized_keys</code> file of the <code>root</code> user after the installation.</li>
+<li><code>reboot-on-error</code> -- Optional. If set to <code>true</code>, the installer will reboot automatically when an error is encountered. Defaults to <code>false</code>, giving the administrator a chance to investigate why an installation failed.</li>
+<li><code>reboot-mode</code> -- Optional. Specifies whether the target machine should be rebooted or powered off after a successful installation. Options are <code>reboot</code> (default) and <code>power-off</code>.</li>
+<li><code>subscription-key</code> -- Optional. A Proxmox subscription key for the installed product. The key is staged during the installation and activated automatically on the first boot, once network connectivity is available. This avoids a manual registration step for an otherwise unattended install. Only Proxmox VE, Proxmox Backup Server and Proxmox Mail Gateway keys are accepted; the matching activation tool is selected based on the key. Setting this option implies installing the <code>proxmox-first-boot</code> package (see the <a href="#First_Boot_Hook_Section">first-boot hook section</a>).
+<dl><dd><center></center></dd></dl></li></ul>
+<table class="mbox" style="border: 1px solid var(--color-success, #177860); border-left-width: 5px; background: var(--background-color-success-subtle, #dff2eb); color: var(--color-base, #000); margin: 1rem">
+<tbody><tr>
+<td class="mbox-text" width="100%">ℹ️ <b>Note</b>:  The staged key is removed again after the first activation attempt, regardless of its outcome. If activation fails, for example because the host has no internet access yet, the corresponding service is left in a <code>failed</code> state and the full context is logged to the journal for manual follow-up.
+</td></tr></tbody></table>
+
+<p>Either <code>root-password</code> <i>or</i> <code>root-password-hashed</code> must be set. Setting none or both will result in a validation error.
+</p>
+<h3><span class="mw-headline" id="Network_Section">Network Section</span></h3>
+<p>This section contains the following keys:
+</p>
+<ul><li><code>source</code> -- Where to source the static network configuration from. This can be <code>from-dhcp</code> or <code>from-answer</code>.
+<dl><dd>If set to <code>from-dhcp</code> the other network options must not be set. The installer will then use the active NIC and the DHCP settings received during installation to write out a static network configuration.</dd></dl></li>
+<li><code>cidr</code> -- The IP address in CIDR notation. For example, <code>192.168.1.10/24</code>.</li>
+<li><code>dns</code> -- The IP address of the DNS server.</li>
+<li><code>gateway</code> -- The IP address of the default gateway.</li>
+<li><code>filter</code> -- Filter against the <code>UDEV</code> properties to select the network card. See <a href="#Filters">filters</a>.</li></ul>
+<center>
+<table class="mbox" style="border: 1px solid var(--color-success, #177860); border-left-width: 5px; background: var(--background-color-success-subtle, #dff2eb); color: var(--color-base, #000); margin: 1rem">
+<tbody><tr>
+<td class="mbox-text" width="100%">ℹ️ <b>Note</b>:  The <code>cidr</code>, <code>gateway</code> and <code>dns</code> values may each be either an IPv4 or an IPv6 address. When using <code>from-dhcp</code>, the installer also picks up IPv6 addresses assigned via SLAAC or DHCPv6 and supports IPv6-only environments.
+</td></tr></tbody></table>
+</center>
+<h4><span class="mw-headline" id="Network_Interface_Name_Pinning">Network Interface Name Pinning</span></h4>
+<p>This subsection contains the following keys:
+</p>
+<ul><li><code>enabled</code> -- Whether network interface pinning is enabled. Without additional configuration, every interface will be assigned a name <code>nic0</code>, <code>nic1</code>, <code>nic2</code>, etc.</li></ul>
+<h5><span class="mw-headline" id="Interface_Naming_Pinning_-_Mapping">Interface Naming Pinning - Mapping</span></h5>
+<p>This subsection contains the mappings from MAC addresses of the attached network devices to interface names in the following format:
+</p><p><code>"&lt;mac&gt;" = "&lt;interface name&gt;"</code>
+</p>
+<h3><span class="mw-headline" id="Disk_Setup_Section">Disk Setup Section</span></h3>
+<p>This section contains the following keys:
+</p>
+<ul><li><code>filesystem</code> -- One of the following options: <code>ext4</code>, <code>xfs</code>, <code>zfs</code>, or <code>btrfs</code>. <code>btrfs</code> is only available for Proxmox VE installations.</li>
+<li><code>disk-list</code> -- List of disks to use. Useful if you are sure about the disk names. For example: <code>disk-list = ["sda", "sdb"]</code>.
+<dl><dd><center></center></dd></dl></li></ul>
+<table class="mbox" style="border: 1px solid var(--color-success, #177860); border-left-width: 5px; background: var(--background-color-success-subtle, #dff2eb); color: var(--color-base, #000); margin: 1rem">
+<tbody><tr>
+<td class="mbox-text" width="100%">ℹ️ <b>Note</b>:  The content of <code>disk-list</code> is only a list of disks to be considered, but not required for the installer. If disks are listed but not accessible, the installer will still continue, given that enough disks from the list can be used for the selected filesystem or RAID mode.
+</td></tr></tbody></table>
+
+<ul><li><code>filter</code> -- Filter against <code>UDEV</code> properties to select the disks for the installation. See <a href="#Filters">filters</a>.
+<dl><dd><center></center></dd></dl></li></ul>
+<table class="mbox" style="border: 1px solid var(--color-success, #177860); border-left-width: 5px; background: var(--background-color-success-subtle, #dff2eb); color: var(--color-base, #000); margin: 1rem">
+<tbody><tr>
+<td class="mbox-text" width="100%">ℹ️ <b>Note</b>:  Use either <code>disk-list</code> or <code>filter</code>. Defining both is not allowed.
+</td></tr></tbody></table>
+
+<ul><li><code>filter-match</code> -- Can be &quot;any&quot; or &quot;all&quot;. Decides if a match of any filter is enough or if all filters need to match for a disk to be selected. The default is &quot;any&quot;.</li>
+<li><code>zfs</code> -- Defines ZFS-specific properties. See <a rel="nofollow" class="external text" href="https://pve.proxmox.com/pve-docs/chapter-pve-installation.html#advanced_zfs_options">ZFS Advanced Options</a> of our documentation. The properties are:
+<ul><li>&#160;<code>raid</code>&#160;--&#160;The&#160;RAID&#160;level&#160;that&#160;should&#160;be&#160;used.&#160;Options&#160;are&#160;<code>raid0</code>,&#160;<code>raid1</code>,&#160;<code>raid10</code>,&#160;<code>raidz-1</code>,&#160;<code>raidz-2</code>,&#160;or&#160;<code>raidz-3</code>.</li>
+<li>&#160;<code>ashift</code> -- Optional. Specifies the <code>ashift</code> property of the created zpool.</li>
+<li>&#160;<code>arc-max</code> -- Optional. Specifies the maximum amount of memory in MiB ZFS may use for its ARC in. See also <a rel="nofollow" class="external text" href="https://pve.proxmox.com/pve-docs/pve-admin-guide.html#sysadmin_zfs_limit_memory_usage">Limit ZFS Memory Usage</a>.</li>
+<li><code>checksum</code> -- Optional. Specifies the checksumming algorithm. Options are <code>on</code> (default), <code>fletcher4</code> and <code>sha256</code>.</li>
+<li>&#160;<code>compress</code> -- Optional. Specifies whether compression is enabled and if yes, what algorithm to use. Options are <code>on</code> (default), <code>off</code>, <code>lzjb</code>, <code>lz4</code>, <code>zle</code>, <code>gzip</code> and <code>zstd</code>.</li>
+<li>&#160;<code>copies</code> -- Optional. Specifies the <code>copies</code> property of the created zpool. See <a rel="nofollow" class="external text" href="https://openzfs.github.io/openzfs-docs/man/master/7/zfsprops.7.html#copies">zfsprops.7 for more information</a>.</li>
+<li>&#160;<code>hdsize</code> -- Optional. Defines the total hard disk size to be used in GiB. Only honored for bootable disks, that is only the first disk or mirror for RAID0, RAID1 or RAID10, and all disks in RAID-Z[123].</li></ul></li>
+<li><code>lvm</code> -- Advanced properties that can be used with the <code>ext4</code> or <code>xfs</code> file system. See <a rel="nofollow" class="external text" href="https://pve.proxmox.com/pve-docs/chapter-pve-installation.html#advanced_lvm_options">LVM Advanced Options</a>. The properties are:
+<ul><li>&#160;<code>hdsize</code> -- Optional. Specifies the total hard disk size to be used in GiB. It can be used to reserve free space on the hard disk for further partitioning after the installation.</li>
+<li>&#160;<code>swapsize</code> -- Optional. Specifies the size of the <i>swap</i> volume in GiB. Default is the size of installed memory, clamped to between 4 GiB and 8 GiB.</li>
+<li>&#160;<code>maxroot</code> -- Optional. Specifies the maximum size of the <i>root</i> volume in GiB. Maximum is <code>hdsize / 4</code> (Note: If the space left on the disk after taking into account the swap size is less than 48 GiB, the limit is half of the remaining space. If it's less than 12 GiB, there is no limit).</li>
+<li>&#160;<code>maxvz</code> -- Optional. Specifies the maximum size of the <i>data</i> volume in GiB.</li>
+<li>&#160;<code>minfree</code> -- Optional. Specifies the amount of free space that should be left in the LVM volume group.</li></ul></li>
+<li><code>btrfs</code> -- Defines BTRFS specific options.
+<dl><dd><center></center></dd></dl></li></ul>
+<table class="mbox" style="border: 1px solid var(--color-success, #177860); border-left-width: 5px; background: var(--background-color-success-subtle, #dff2eb); color: var(--color-base, #000); margin: 1rem">
+<tbody><tr>
+<td class="mbox-text" width="100%">ℹ️ <b>Note</b>:  Only available on Proxmox VE installations. When using the <a href="#Answer_Fetched_via_HTTP">HTTP method</a>, it can also be dynamically determined from the <a href="#System_information_POST_data">system information data</a> using the <code>"product"."enable_btrfs"</code> key.
+</td></tr></tbody></table>
+
+<ul><li><ul><li>&#160;<code>raid</code>&#160;--&#160;The&#160;RAID&#160;level&#160;that&#160;should&#160;be&#160;used.&#160;Options&#160;are&#160;<code>raid0</code>,&#160;<code>raid1</code>,&#160;and&#160;<code>raid10</code>.</li>
+<li>&#160;<code>hdsize</code> -- Optional. Specifies the total hard disk size to be used in GiB.</li>
+<li><code>compress</code> -- The compression type to use. Possible options are <code>on</code>, <code>off</code>, <code>zlib</code>, <code>lzo</code> and <code>zstd</code>. Defaults to <code>off</code>. See also the <code>btrfs(5)</code> manpage.</li></ul></li></ul>
+<h3><span class="mw-headline" id="Post_Installation_Webhook_Section">Post Installation Webhook Section</span></h3>
+<p>Optional. It can be used to configure a webhook to be called after a successful installation. See <a href="#Post-installation_notification">Post-installation notification</a> for more information.
+</p><p>This section contains the following keys:
+</p>
+<ul><li><code>url</code> -- The URL the information about the installed system should be sent to as HTTP POST request.</li>
+<li><code>cert-fingerprint</code> -- Optional. SHA256 certificate fingerprint if certificate pinning should be used.</li>
+<li><code>auth-token</code> -- Optional. An opaque authentication token. If set, it is included as a top-level <code>token</code> field in the JSON body of the POST request, so the receiving server can authenticate the callback against state it kept for that installation.</li></ul>
+<h3><span class="mw-headline" id="First_Boot_Hook_Section">First Boot Hook Section</span></h3>
+<p>Optional. It can be used to configure a shell script or a compiled binary to run on the first boot of the new system after a successful installation.
+</p><p>If configured, this installs an additional package named <code>proxmox-first-boot</code>. After booting the new system for the first time, this package can safely be removed using <code>apt purge proxmox-first-boot</code>. 
+</p><p>This section contains the following keys:
+</p>
+<ul><li><code>source</code> -- Where to source the executable for running at first boot from. It can either be <code>from-iso</code> or <code>from-url</code>.
+<dl><dd>When using <code>from-iso</code>, the executable must be specified when preparing the ISO using <code>proxmox-auto-install-assistant prepare-iso --on-first-boot path/to/file.sh</code>.</dd></dl></li>
+<li><code>ordering</code> -- Optional. At what stage of the boot to run the hook. It can be one of <code>before-network</code>, <code>network-online</code> or <code>fully-up</code>.
+<dl><dd>- <code>before-network</code> -- Runs before any networking devices are set up.</dd>
+<dd>- <code>network-online</code> -- Runs after network connectivity has been established. See also <a rel="nofollow" class="external text" href="https://systemd.io/NETWORK_ONLINE/#network-connectivity-has-been-established-network-onlinetarget">network-online.target</a>.</dd>
+<dd>- <code>fully-up</code> -- Default. The system is fully booted and ready for normal operation. Project-dependent APIs will also be available. For example, on Proxmox VE tools like <code>qm</code>, <code>pct</code> and <code>pvesh</code> can be used.</dd></dl></li>
+<li><code>url</code> -- Required when <code>source = "from-url"</code>. The URL of the executable file to download.</li>
+<li><code>cert-fingerprint</code> -- Optional. SHA256 certificate fingerprint if certificate pinning should be used for the download of the executable file.</li></ul>
+<p>See also the <a href="#Retrieving_the_first-boot_executable_from_a_URL_during_installation">example section</a> for a full example. 
+</p>
+<center>
+<table class="mbox" style="border: 1px solid var(--color-success, #177860); border-left-width: 5px; background: var(--background-color-success-subtle, #dff2eb); color: var(--color-base, #000); margin: 1rem">
+<tbody><tr>
+<td class="mbox-text" width="100%">ℹ️ <b>Note</b>:  The maximum executable file size is 1 MiB, for both integrating it into the ISO and fetching it from a URL.
+</td></tr></tbody></table>
+</center>
+<center>
+<table class="mbox" style="border: 1px solid var(--color-success, #177860); border-left-width: 5px; background: var(--background-color-success-subtle, #dff2eb); color: var(--color-base, #000); margin: 1rem">
+<tbody><tr>
+<td class="mbox-text" width="100%">ℹ️ <b>Note</b>:  Compiled binaries must target x86_64 Linux and should be statically linked, as there are no guarantees for libraries installed on the first boot.
+</td></tr></tbody></table>
+</center>
+<center>
+<table class="mbox" style="border: 1px solid var(--color-success, #177860); border-left-width: 5px; background: var(--background-color-success-subtle, #dff2eb); color: var(--color-base, #000); margin: 1rem">
+<tbody><tr>
+<td class="mbox-text" width="100%">ℹ️ <b>Note</b>:  Scripts must start with a shebang specifying the interpreter. Only interpreters that are already present after installation from the ISO can be used.
+</td></tr></tbody></table>
+</center>
+<h3><span class="mw-headline" id="Answer_File_Validation">Answer File Validation</span></h3>
+<p>Before deploying an answer file, validate its syntax with the <code>proxmox-auto-install-assistant validate-answer</code> command. See the <a href="#Helper_Tool">Helper Tool</a> section for details and example output.
+</p>
+<h3><span class="mw-headline" id="Answer_file_format_changes">Answer file format changes</span></h3>
+<p>Changes are backwards-compatible (if not otherwise noted) and do not affect existing setups.
+</p>
+<table class="wikitable">
+
+<tbody><tr>
+<th>Introduced with ISO release</th>
+<th>Change description
+</th></tr>
+<tr>
+<td>PVE 8.2-1, PMG 8.2-1, PBS 3.2-1</td>
+<td>Initial ISO release capable of automated installation.
+</td></tr>
+<tr>
+<td>PVE 8.3-1, PBS 3.3-1</td>
+<td>Introduced new <a href="#Post-installation_notification">Post-installation notification</a> and <a href="#First_Boot_Hook_Section">first-boot hook mechanism</a> sections and <code>global.root-password-hashed</code> answer file option (see <a href="#Global_Section">Global Section</a>).
+</td></tr>
+<tr>
+<td>PDM 0.1-ALPHA-1</td>
+<td>Initial ISO release capable of automated installation.
+</td></tr>
+<tr>
+<td>PVE 8.4-1, PBS 3.4-1, PDM 1.0-1</td>
+<td>Introduced <code>global.fqdn</code> sub-options and <code>global.reboot-mode</code> option, see <a href="#Global_Section">Global Section</a> for details. All keys can now also be specified in <code>kebab-case</code>.
+</td></tr>
+<tr>
+<td>PVE 9.0-1, PBS 4.0-1, PDM 1.0-1</td>
+<td>Deprecated old <code>snake_case</code> style keys. These will become hard errors in future releases and users are encouraged to migrate as soon as possible.
+</td></tr>
+<tr>
+<td>PVE 9.1-1, PBS 4.1-1, PMG 9.1-1, PDM 1.0-1</td>
+<td>Introduced new <a href="#Network_Interface_Name_Pinning">Network interface name pinning</a> section.
+</td></tr>
+<tr>
+<td>PVE 9.2-1, PMG 9.1-1, PDM 1.1-1</td>
+<td>Introduced the <code>global.subscription-key</code> option (see <a href="#Global_Section">Global Section</a>) and the optional <code>auth-token</code> key for the <a href="#Post_Installation_Webhook_Section">post-installation webhook</a>.
+</td></tr>
+</tbody></table>
+<h2><span class="mw-headline" id="Filters">Filters</span></h2>
+<p>Filters allow you to match against device properties exposed by <code>udevadm</code>.
+</p><p>The <code>proxmox-auto-install-assistant</code> utility can display these properties and allows you to test filters in advance. The utility is available in the installer environment (via its debug mode) and on
+already existing Proxmox Virtual Environment installation.
+</p><p>For example, to fetch information about the available disks:
+</p>
+<div class="mw-highlight mw-highlight-lang-bash mw-content-ltr" dir="ltr"><pre><span></span>$<span class="w"> </span>proxmox-auto-install-assistant<span class="w"> </span>device-info<span class="w"> </span>-t<span class="w"> </span>disk
+<span class="o">[</span>…<span class="o">]</span>
+<span class="w">    </span><span class="s2">&quot;nvme1n1&quot;</span>:<span class="w"> </span><span class="o">{</span>
+<span class="w">      </span><span class="s2">&quot;CURRENT_TAGS&quot;</span>:<span class="w"> </span><span class="s2">&quot;:systemd:&quot;</span>,
+<span class="w">      </span><span class="s2">&quot;DEVLINKS&quot;</span>:<span class="w"> </span><span class="s2">&quot;/dev/disk/by-id/nvme-KIOXIA_KCMYXVUG1T60_9DUXXXXXXXX_1 /dev/disk/by-path/pci-0000:e2:00.0-nvme-1 /dev/disk/by-diskseq/12 /dev/disk/by-id/nvme-eui.01000000000000008ce38ee300708529 /dev/disk/by-id/nvme-KIOXIA_KCMYXVUG1T60_9DUXXXXXXXX&quot;</span>,
+<span class="w">      </span><span class="s2">&quot;DEVNAME&quot;</span>:<span class="w"> </span><span class="s2">&quot;/dev/nvme1n1&quot;</span>,
+<span class="w">      </span><span class="s2">&quot;DEVPATH&quot;</span>:<span class="w"> </span><span class="s2">&quot;/devices/virtual/nvme-subsystem/nvme-subsys1/nvme1n1&quot;</span>,
+<span class="w">      </span><span class="s2">&quot;DEVTYPE&quot;</span>:<span class="w"> </span><span class="s2">&quot;disk&quot;</span>,
+<span class="w">      </span><span class="s2">&quot;DISKSEQ&quot;</span>:<span class="w"> </span><span class="s2">&quot;12&quot;</span>,
+<span class="w">      </span><span class="s2">&quot;ID_MODEL&quot;</span>:<span class="w"> </span><span class="s2">&quot;KIOXIA KCMYXVUG1T60&quot;</span>,
+<span class="w">      </span><span class="s2">&quot;ID_NSID&quot;</span>:<span class="w"> </span><span class="s2">&quot;1&quot;</span>,
+<span class="w">      </span><span class="s2">&quot;ID_PART_TABLE_TYPE&quot;</span>:<span class="w"> </span><span class="s2">&quot;gpt&quot;</span>,
+<span class="w">      </span><span class="s2">&quot;ID_PART_TABLE_UUID&quot;</span>:<span class="w"> </span><span class="s2">&quot;539fabeb-aecd-6643-94a9-f28a68cfa12d&quot;</span>,
+<span class="w">      </span><span class="s2">&quot;ID_PATH&quot;</span>:<span class="w"> </span><span class="s2">&quot;pci-0000:e2:00.0-nvme-1&quot;</span>,
+<span class="w">      </span><span class="s2">&quot;ID_PATH_TAG&quot;</span>:<span class="w"> </span><span class="s2">&quot;pci-0000_e2_00_0-nvme-1&quot;</span>,
+<span class="w">      </span><span class="s2">&quot;ID_REVISION&quot;</span>:<span class="w"> </span><span class="s2">&quot;1UETE103&quot;</span>,
+<span class="w">      </span><span class="s2">&quot;ID_SERIAL&quot;</span>:<span class="w"> </span><span class="s2">&quot;KIOXIA_KCMYXVUG1T60_9DUXXXXXXXX_1&quot;</span>,
+<span class="w">      </span><span class="s2">&quot;ID_SERIAL_SHORT&quot;</span>:<span class="w"> </span><span class="s2">&quot;9DU0A02D0L33&quot;</span>,
+<span class="w">      </span><span class="s2">&quot;ID_WWN&quot;</span>:<span class="w"> </span><span class="s2">&quot;eui.01000000000000008ce38ee300708529&quot;</span>,
+<span class="w">      </span><span class="s2">&quot;MAJOR&quot;</span>:<span class="w"> </span><span class="s2">&quot;259&quot;</span>,
+<span class="w">      </span><span class="s2">&quot;MINOR&quot;</span>:<span class="w"> </span><span class="s2">&quot;5&quot;</span>,
+<span class="w">      </span><span class="s2">&quot;SUBSYSTEM&quot;</span>:<span class="w"> </span><span class="s2">&quot;block&quot;</span>,
+<span class="w">      </span><span class="s2">&quot;TAGS&quot;</span>:<span class="w"> </span><span class="s2">&quot;:systemd:&quot;</span>,
+<span class="w">      </span><span class="s2">&quot;USEC_INITIALIZED&quot;</span>:<span class="w"> </span><span class="s2">&quot;3169050&quot;</span>
+<span class="w">    </span><span class="o">}</span>,
+<span class="o">[</span>…<span class="o">]</span>
+</pre></div>
+<p>The key of the filter decides on which property it should be applied to. For example, in order to match against the vendor and model number of the disk, the filter in the answer file could look like this:
+</p>
+<div class="mw-highlight mw-highlight-lang-toml mw-content-ltr" dir="ltr"><pre><span></span><span class="n">filter</span><span class="p">.</span><span class="n">ID_SERIAL</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;KIOXIA_KCMYXVUG1T60*&quot;</span>
+</pre></div>
+<center>
+<table class="mbox" style="border: 1px solid var(--color-success, #177860); border-left-width: 5px; background: var(--background-color-success-subtle, #dff2eb); color: var(--color-base, #000); margin: 1rem">
+<tbody><tr>
+<td class="mbox-text" width="100%">ℹ️ <b>Note</b>:  The <code>*</code> globbing symbol at the end is used to match anything after the defined filter!
+</td></tr></tbody></table>
+</center>
+<p>This will match for all Kioxia disks with that model number. You may verify which disks will be found by the filter by running the following command:
+</p>
+<div class="mw-highlight mw-highlight-lang-bash mw-content-ltr" dir="ltr"><pre><span></span>$<span class="w"> </span>proxmox-auto-install-assistant<span class="w"> </span>device-match<span class="w"> </span>disk<span class="w"> </span><span class="nv">ID_SERIAL</span><span class="o">=</span><span class="s1">&#39;KIOXIA_KCMYXVUG1T60*&#39;</span>
+<span class="o">[</span>
+<span class="w">  </span><span class="s2">&quot;nvme0n1&quot;</span>,
+<span class="w">  </span><span class="s2">&quot;nvme1n1&quot;</span>,
+<span class="w">  </span><span class="s2">&quot;nvme4n1&quot;</span>,
+<span class="w">  </span><span class="s2">&quot;nvme5n1&quot;</span>
+<span class="o">]</span>
+</pre></div>
+<p>The <code>filter-match</code> parameter controls whether all filters must apply, or if it is enough if any of the filters match. This makes it possible to use different disk models for the installation by using different properties.
+</p><p>For example:
+</p>
+<div class="mw-highlight mw-highlight-lang-toml mw-content-ltr" dir="ltr"><pre><span></span><span class="n">filter</span><span class="p">.</span><span class="n">ID_SERIAL</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;KIOXIA*&quot;</span>
+<span class="n">filter</span><span class="p">.</span><span class="n">ID_MODEL</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;ATP*&quot;</span>
+</pre></div>
+<center>
+<table class="mbox" style="border: 1px solid var(--color-success, #177860); border-left-width: 5px; background: var(--background-color-success-subtle, #dff2eb); color: var(--color-base, #000); margin: 1rem">
+<tbody><tr>
+<td class="mbox-text" width="100%">ℹ️ <b>Note</b>:  For network cards, only the first match will be used as the installer requires only one network card.
+</td></tr></tbody></table>
+</center>
+<p>More complex network setups can be configured after the installation. Using properties with unique identifiers will result in the most predictable behavior (for example, the MAC address).
+</p>
+<h3><span class="mw-headline" id="Filter_Syntax">Filter Syntax</span></h3>
+<p>The following special characters can be used in filters:
+</p>
+<ul><li><code>?</code> -- matches any single character</li>
+<li><code>*</code> -- matches any number of characters, can be none</li>
+<li><code>[a]</code>, <code>[abc]</code>, <code>[0-9]</code> -- matches any single character inside the brackets, ranges are possible</li>
+<li><code>[!a]</code> -- negate the filter, any single character but the ones specified</li></ul>
+<h3><span class="mw-headline" id="Useful_Properties">Useful Properties</span></h3>
+<p>For network cards, the following properties can be useful:
+</p>
+<ul><li><code>ID_NET_NAME</code></li>
+<li><code>ID_NET_NAME_MAC</code></li>
+<li><code>ID_VENDOR_FROM_DATABASE</code></li>
+<li><code>ID_MODEL_FROM_DATABASE</code></li></ul>
+<p>For disks, these properties can be useful:
+</p>
+<ul><li><code>DEVNAME</code></li>
+<li><code>ID_SERIAL_SHORT</code></li>
+<li><code>ID_WWN</code></li>
+<li><code>ID_MODEL</code></li>
+<li><code>ID_SERIAL</code></li></ul>
+<h2><span class="mw-headline" id="Post-installation_notification">Post-installation notification</span></h2>
+<p>Optionally, a webhook can be configured to receive detailed information as JSON data about the new system after a successful installation as HTTP POST request.
+</p>
+<div class="mw-highlight mw-highlight-lang-toml mw-content-ltr" dir="ltr"><pre><span></span><span class="k">[global]</span>
+<span class="c1"># standard answer file config</span>
+
+<span class="k">[post-installation-webhook]</span>
+<span class="n">url</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;https://my.endpoint.local/postinst&quot;</span>
+<span class="n">cert-fingerprint</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;AA:E8:CB:95:B1:...&quot;</span>
+</pre></div>
+<p>The request includes information about disks, network interfaces, machine-id and SSH host public keys, to uniquely identify machines.
+It can also be used to trigger additional automated setup deployment tools.
+</p><p>If an <a href="#Post_Installation_Webhook_Section"><code>auth-token</code></a> is configured, it is added as a top-level <code>token</code> field to the JSON body, allowing the receiving server to authenticate the callback.
+</p><p>A full example of what such JSON data looks like can be found under the code listing at <a href="#Post-installation_webhook_JSON_example">Post-installation webhook JSON example</a>.
+</p>
+<h4><span class="mw-headline" id="Meta_schema_information">Meta schema information</span></h4>
+<p>The <code>"$schema"</code> object carries meta-information about the JSON document itself.
+</p><p>Currently, only one field is defined:
+</p>
+<ul><li><code>version</code> -- Describes the version and thus structure of the document. Follows the format "&lt;major&gt;.&lt;minor&gt;" and applies semantic versioning meaning for both the major and minor number.
+<dl><dd>The major number will be increased on breaking changes, such as removing an existing field. The minor number will be increased for backwards-compatible changes, for example the addition of new fields.</dd></dl></li></ul>
+<h4><span class="mw-headline" id="Schema_changes">Schema changes</span></h4>
+<table class="wikitable">
+
+<tbody><tr>
+<th>Schema version</th>
+<th>Change description</th>
+<th>Introduced with ISO release
+</th></tr>
+<tr>
+<td>1.0</td>
+<td>Initial schema/feature release.</td>
+<td>PVE 8.3-1, PMG 8.2-1, PBS 3.3-1
+</td></tr>
+<tr>
+<td>1.1</td>
+<td>New top-level key <code>reboot-mode</code>, specifying whether the target machine should reboot or power-off after installation. See also the corresponding key in the answer file <a href="#Global_Section">global section</a>.</td>
+<td>PVE 8.4-1, PBS 3.4-1
+</td></tr>
+<tr>
+<td>1.2</td>
+<td>New <code>name</code> and optional <code>is-pinned</code> property on each network interface. <code>name</code> holds the (potentially pinned) name of the interface and <code>is-pinned</code> is a boolean indicating whether the interface name was pinned during installation.</td>
+<td>PVE 9.1-1
+</td></tr></tbody></table>
+<h2><span class="mw-headline" id="Helper_Tool">Helper Tool</span></h2>
+<p>The <code>proxmox-auto-install-assistant</code> tool can be used to validate the syntax of an answer file and display the identifying information that will be sent to the HTTP(s) server when fetching the answer file.
+</p><p>For example, to validate an answer file:
+</p>
+<div class="mw-highlight mw-highlight-lang-bash mw-content-ltr" dir="ltr"><pre><span></span>$<span class="w"> </span>proxmox-auto-install-assistant<span class="w"> </span>validate-answer<span class="w"> </span>answer.toml<span class="w"> </span>
+The<span class="w"> </span>file<span class="w"> </span>was<span class="w"> </span>parsed<span class="w"> </span>successfully,<span class="w"> </span>no<span class="w"> </span>syntax<span class="w"> </span>errors<span class="w"> </span>found!
+</pre></div>
+<p>If the syntax of the answer file has errors, it will let us know:
+</p>
+<div class="mw-highlight mw-highlight-lang-bash mw-content-ltr" dir="ltr"><pre><span></span>$<span class="w"> </span>proxmox-auto-install-assistant<span class="w"> </span>validate-answer<span class="w"> </span>answer.toml<span class="w"> </span>
+Error<span class="w"> </span>parsing<span class="w"> </span>answer<span class="w"> </span>file:<span class="w"> </span>TOML<span class="w"> </span>parse<span class="w"> </span>error<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">12</span>,<span class="w"> </span>column<span class="w"> </span><span class="m">1</span>
+<span class="w">   </span><span class="p">|</span>
+<span class="m">12</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="o">[</span>disk-setup<span class="o">]</span>
+<span class="w">   </span><span class="p">|</span><span class="w"> </span>^^^^^^^^^^^^
+Need<span class="w"> </span>either<span class="w"> </span><span class="s1">&#39;disk-list&#39;</span><span class="w"> </span>or<span class="w"> </span><span class="s1">&#39;filter&#39;</span><span class="w"> </span><span class="nb">set</span>
+</pre></div>
+<p>To display the identifying information of the current machine:
+</p>
+<div class="mw-highlight mw-highlight-lang-bash mw-content-ltr" dir="ltr"><pre><span></span>$<span class="w"> </span>proxmox-auto-install-assistant<span class="w"> </span>system-info
+<span class="o">{</span>
+<span class="w">  </span><span class="s2">&quot;product&quot;</span>:<span class="w"> </span><span class="s2">&quot;Not available. Would be one of the following: pve, pmg, pbs&quot;</span>,
+<span class="w">  </span><span class="s2">&quot;system&quot;</span>:<span class="w"> </span><span class="o">{</span>
+<span class="w">    </span><span class="s2">&quot;serial&quot;</span>:<span class="w"> </span><span class="s2">&quot;900030XXXX&quot;</span>,
+<span class="w">    </span><span class="s2">&quot;name&quot;</span>:<span class="w"> </span><span class="s2">&quot;RS700-E11-RS12U 1HE Intel Dual-CPU RI2112-ASXSN Server&quot;</span>,
+<span class="w">    </span><span class="s2">&quot;sku&quot;</span>:<span class="w"> </span><span class="s2">&quot;SKU&quot;</span>,
+<span class="w">    </span><span class="s2">&quot;uuid&quot;</span>:<span class="w"> </span><span class="s2">&quot;6fb36fd4-77a1-57e6-13ae-XXXXXXcb48d7&quot;</span>
+<span class="w">  </span><span class="o">}</span>,
+<span class="w">  </span><span class="s2">&quot;baseboard&quot;</span>:<span class="w"> </span><span class="o">{</span>
+<span class="w">    </span><span class="s2">&quot;name&quot;</span>:<span class="w"> </span><span class="s2">&quot;Z13PP-D32 Series&quot;</span>,
+<span class="w">    </span><span class="s2">&quot;asset_tag&quot;</span>:<span class="w"> </span><span class="s2">&quot;To be filled by O.E.M.&quot;</span>,
+<span class="w">    </span><span class="s2">&quot;serial&quot;</span>:<span class="w"> </span><span class="s2">&quot;23041870000XXXX&quot;</span>
+<span class="w">  </span><span class="o">}</span>,
+<span class="w">  </span><span class="s2">&quot;chassis&quot;</span>:<span class="w"> </span><span class="o">{</span>
+<span class="w">    </span><span class="s2">&quot;serial&quot;</span>:<span class="w"> </span><span class="s2">&quot;I02308XXXX&quot;</span>,
+<span class="w">    </span><span class="s2">&quot;asset_tag&quot;</span>:<span class="w"> </span><span class="s2">&quot;To be filled by O.E.M.&quot;</span>
+<span class="w">  </span><span class="o">}</span>,
+<span class="w">  </span><span class="s2">&quot;mac_addresses&quot;</span>:<span class="w"> </span><span class="o">[</span>
+<span class="w">    </span><span class="s2">&quot;14:23:f2:14:08:20&quot;</span>,
+<span class="w">    </span><span class="s2">&quot;a0:36:bc:cb:7b:77&quot;</span>,
+<span class="w">    </span><span class="s2">&quot;14:23:f2:14:08:21&quot;</span>,
+<span class="w">    </span><span class="s2">&quot;e4:3d:1a:fa:37:98&quot;</span>,
+<span class="w">    </span><span class="s2">&quot;14:23:f2:14:08:22&quot;</span>,
+<span class="w">    </span><span class="s2">&quot;e4:3d:1a:fa:37:99&quot;</span>,
+<span class="w">    </span><span class="s2">&quot;14:23:f2:14:08:23&quot;</span>,
+<span class="w">    </span><span class="s2">&quot;a0:36:bc:cb:7b:78&quot;</span>,
+<span class="w">    </span><span class="s2">&quot;00:62:0b:d2:d7:50&quot;</span>,
+<span class="w">    </span><span class="s2">&quot;e4:3d:1a:fa:37:9a&quot;</span>,
+<span class="w">    </span><span class="s2">&quot;00:62:0b:d2:d7:51&quot;</span>,
+<span class="w">    </span><span class="s2">&quot;e4:3d:1a:fa:37:9b&quot;</span>,
+<span class="w">    </span><span class="s2">&quot;3e:7c:a7:f5:fb:ee&quot;</span>,
+<span class="w">    </span><span class="s2">&quot;e4:3d:1a:fa:37:9b&quot;</span>,
+<span class="w">    </span><span class="s2">&quot;2e:11:ed:d0:e3:98&quot;</span>
+<span class="w">  </span><span class="o">]</span>
+<span class="o">}</span>
+</pre></div>
+<p>How useful the identifying information is depends mainly on the hardware vendor and how much of the information is configured correctly. In this example, you can see that some fields are still configured with placeholder values.
+</p>
+<h3><span class="mw-headline" id="Inspecting_a_Prepared_ISO">Inspecting a Prepared ISO</span></h3>
+<p>To check whether an ISO has already been prepared for automated installation, and how, use the <code>inspect-iso</code> subcommand:
+</p>
+<div class="mw-highlight mw-highlight-lang-bash mw-content-ltr" dir="ltr"><pre><span></span>proxmox-auto-install-assistant<span class="w"> </span>inspect-iso<span class="w"> </span>/path/to/prepared.iso
+</pre></div>
+<p>It reports the product and release of the ISO, whether it was prepared for an automated installation, which fetch mode is configured and, for the <code>iso</code> fetch mode, the embedded answer file. Sensitive fields, such as the root password, the subscription key and the HTTP authorization token, are redacted by default. Pass <code>--show-sensitive</code> to print them verbatim.
+</p>
+<center>
+<table class="mbox" style="border: 1px solid var(--color-success, #177860); border-left-width: 5px; background: var(--background-color-success-subtle, #dff2eb); color: var(--color-base, #000); margin: 1rem">
+<tbody><tr>
+<td class="mbox-text" width="100%">ℹ️ <b>Note</b>:  The embedded answer file is re-serialized through the TOML formatter for display, so comments and the original key ordering are not preserved in the output.
+</td></tr></tbody></table>
+</center>
+<h2><span class="mw-headline" id="Examples">Examples</span></h2>
+<h3><span class="mw-headline" id="Answer_Files">Answer Files</span></h3>
+<h4><span class="mw-headline" id="ZFS_Mirror_on_Samsung_Disks">ZFS Mirror on Samsung Disks</span></h4>
+<p>We assume that there are only two Samsung disks present. These should be used for the OS in a ZFS Mirror (RAID-1). Additionally, we want to use only 150 GiB of the disks' capacities and leave the rest empty for further customization.
+</p>
+<div class="mw-highlight mw-highlight-lang-toml mw-content-ltr" dir="ltr"><pre><span></span><span class="k">[global]</span>
+<span class="n">keyboard</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;de&quot;</span>
+<span class="n">country</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;at&quot;</span>
+<span class="n">fqdn</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;pveauto.testinstall&quot;</span>
+<span class="n">mailto</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;mail@no.invalid&quot;</span>
+<span class="n">timezone</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Europe/Vienna&quot;</span>
+<span class="n">root-password</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;12345678&quot;</span>
+
+<span class="k">[network]</span>
+<span class="n">source</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;from-dhcp&quot;</span>
+
+<span class="k">[disk-setup]</span>
+<span class="n">filesystem</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;zfs&quot;</span>
+<span class="n">zfs</span><span class="p">.</span><span class="n">raid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;raid1&quot;</span>
+<span class="n">zfs</span><span class="p">.</span><span class="n">hdsize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">150</span>
+<span class="n">filter</span><span class="p">.</span><span class="n">ID_MODEL</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Samsung*&quot;</span>
+</pre></div>
+<h4><span id="Ext4_With_No_Swap_and_Data_LV_on_.2Fdev.2Fsda"></span><span class="mw-headline" id="Ext4_With_No_Swap_and_Data_LV_on_/dev/sda">Ext4 With No Swap and Data LV on <code>/dev/sda</code></span></h4>
+<p>Install on <code>/dev/sda</code> and define swap and data LVs with size <code>0</code>.
+</p>
+<div class="mw-highlight mw-highlight-lang-toml mw-content-ltr" dir="ltr"><pre><span></span><span class="k">[global]</span>
+<span class="n">keyboard</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;de&quot;</span>
+<span class="n">country</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;at&quot;</span>
+<span class="n">fqdn</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;pveauto.testinstall&quot;</span>
+<span class="n">mailto</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;mail@no.invalid&quot;</span>
+<span class="n">timezone</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Europe/Vienna&quot;</span>
+<span class="n">root-password</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;12345678&quot;</span>
+
+<span class="k">[network]</span>
+<span class="n">source</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;from-dhcp&quot;</span>
+
+<span class="k">[disk-setup]</span>
+<span class="n">filesystem</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;ext4&quot;</span>
+<span class="n">lvm</span><span class="p">.</span><span class="n">swapsize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="n">lvm</span><span class="p">.</span><span class="n">maxvz</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="n">disk-list</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s1">&#39;sda&#39;</span><span class="p">]</span>
+</pre></div>
+<h4><span class="mw-headline" id="ZFS_Mirror_With_Manual_Network_Config">ZFS Mirror With Manual Network Config</span></h4>
+<div class="mw-highlight mw-highlight-lang-toml mw-content-ltr" dir="ltr"><pre><span></span><span class="k">[global]</span>
+<span class="n">keyboard</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;de&quot;</span>
+<span class="n">country</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;at&quot;</span>
+<span class="n">fqdn</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;pveauto.testinstall&quot;</span>
+<span class="n">mailto</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;mail@no.invalid&quot;</span>
+<span class="n">timezone</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Europe/Vienna&quot;</span>
+<span class="n">root-password</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;12345678&quot;</span>
+
+<span class="k">[network]</span>
+<span class="n">source</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;from-answer&quot;</span>
+<span class="n">cidr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;10.10.10.10/24&quot;</span>
+<span class="n">dns</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;10.10.10.1&quot;</span>
+<span class="n">gateway</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;10.10.10.1&quot;</span>
+<span class="n">filter</span><span class="p">.</span><span class="n">ID_NET_NAME_MAC</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;*e43d1afa379a&quot;</span>
+
+<span class="k">[disk-setup]</span>
+<span class="n">filesystem</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;zfs&quot;</span>
+<span class="n">zfs</span><span class="p">.</span><span class="n">raid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;raid1&quot;</span>
+<span class="n">filter</span><span class="p">.</span><span class="n">ID_MODEL</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Samsung*&quot;</span>
+</pre></div>
+<center>
+<table class="mbox" style="border: 1px solid var(--color-success, #177860); border-left-width: 5px; background: var(--background-color-success-subtle, #dff2eb); color: var(--color-base, #000); margin: 1rem">
+<tbody><tr>
+<td class="mbox-text" width="100%">ℹ️ <b>Note</b>:  There is a <code>*</code> in the filter for the network card. This is necessary because that property usually has <code>enx</code> prefixed.
+</td></tr></tbody></table>
+</center>
+<p>When displaying this property with <code>proxmox-auto-install-assistant device-info -t network</code>, its full value looks like this:
+</p>
+<div class="mw-highlight mw-highlight-lang-json mw-content-ltr" dir="ltr"><pre><span></span><span class="nt">&quot;ID_NET_NAME_MAC&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;enxe43d1afa379a&quot;</span><span class="p">,</span>
+</pre></div>
+<h4><span class="mw-headline" id="Retrieving_FQDN_from_DHCP_with_domain_fallback">Retrieving FQDN from DHCP with domain fallback</span></h4>
+<div class="mw-highlight mw-highlight-lang-toml mw-content-ltr" dir="ltr"><pre><span></span><span class="k">[global]</span>
+<span class="n">keyboard</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;de&quot;</span>
+<span class="n">country</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;at&quot;</span>
+<span class="n">fqdn</span><span class="p">.</span><span class="n">source</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;from-dhcp&quot;</span>
+<span class="n">fqdn</span><span class="p">.</span><span class="n">domain</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;some.fallback.domain.local&quot;</span>
+<span class="n">mailto</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;admin@example.com&quot;</span>
+<span class="n">timezone</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Europe/Vienna&quot;</span>
+<span class="n">root-password-hashed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;$y$j9T$RXxfPAHqPMqk41tKVbXP./$TQkN9KnjzT0sSUFIYV33HkZe4bwD9U5brWuhnXaIHn0&quot;</span>
+
+<span class="k">[network]</span>
+<span class="n">source</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;from-dhcp&quot;</span>
+
+<span class="k">[disk-setup]</span>
+<span class="n">filesystem</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;xfs&quot;</span>
+<span class="n">disk-list</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;sda&quot;</span><span class="p">]</span>
+</pre></div>
+<h4><span class="mw-headline" id="Retrieving_the_first-boot_executable_from_a_URL_during_installation">Retrieving the first-boot executable from a URL during installation</span></h4>
+<div class="mw-highlight mw-highlight-lang-toml mw-content-ltr" dir="ltr"><pre><span></span><span class="k">[global]</span>
+<span class="n">keyboard</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;de&quot;</span>
+<span class="n">country</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;at&quot;</span>
+<span class="n">fqdn</span><span class="p">.</span><span class="n">source</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;from-dhcp&quot;</span>
+<span class="n">fqdn</span><span class="p">.</span><span class="n">domain</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;some.fallback.domain.local&quot;</span>
+<span class="n">mailto</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;admin@example.com&quot;</span>
+<span class="n">timezone</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Europe/Vienna&quot;</span>
+<span class="n">root-password-hashed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;$y$j9T$RXxfPAHqPMqk41tKVbXP./$TQkN9KnjzT0sSUFIYV33HkZe4bwD9U5brWuhnXaIHn0&quot;</span>
+
+<span class="k">[network]</span>
+<span class="n">source</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;from-dhcp&quot;</span>
+
+<span class="k">[disk-setup]</span>
+<span class="n">filesystem</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;xfs&quot;</span>
+<span class="n">disk-list</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;sda&quot;</span><span class="p">]</span>
+
+<span class="k">[first-boot]</span>
+<span class="n">source</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;from-url&quot;</span>
+<span class="n">ordering</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;network-online&quot;</span>
+<span class="n">url</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;https://my.endpoint.local/first-boot&quot;</span>
+<span class="n">cert-fingerprint</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;AA:E8:CB:95:B1:...&quot;</span>
+</pre></div>
+<h3><span class="mw-headline" id="Serving_Answer_Files_via_HTTP">Serving Answer Files via HTTP</span></h3>
+<center>
+<table class="mbox" style="border: 1px solid var(--color-success, #177860); border-left-width: 5px; background: var(--background-color-success-subtle, #dff2eb); color: var(--color-base, #000); margin: 1rem">
+<tbody><tr>
+<td class="mbox-text" width="100%">ℹ️ <b>Note</b>:  These are merely examples! Please ensure that your connection is secured via <a rel="nofollow" class="external text" href="https://en.wikipedia.org/wiki/Transport_Layer_Security">TLS</a> or that your network is trusted.
+</td></tr></tbody></table>
+</center>
+<p>Setting up a <a rel="nofollow" class="external text" href="https://en.wikipedia.org/wiki/Reverse_proxy">reverse proxy</a> in front that provides TLS for your server is a good idea.
+</p><p><br />
+</p>
+<h4><span class="mw-headline" id="Serving_a_Static_Answer_File_via_netcat">Serving a Static Answer File via netcat</span></h4>
+<p>This variant is doing the bare minimum to provide a single answer file.
+</p><p>Ensure that you have <code>netcat-traditional</code> installed:
+</p>
+<div class="mw-highlight mw-highlight-lang-bash mw-content-ltr" dir="ltr"><pre><span></span>apt<span class="w"> </span>update
+apt<span class="w"> </span>install<span class="w"> </span>netcat-traditional
+</pre></div>
+<p>Create a directory in which the server will run and give it adequate permissions, for example: 
+</p>
+<div class="mw-highlight mw-highlight-lang-bash mw-content-ltr" dir="ltr"><pre><span></span>mkdir<span class="w"> </span>-p<span class="w"> </span>/srv/proxmox/auto-install-server
+chmod<span class="w"> </span><span class="m">700</span><span class="w"> </span>/srv/proxmox/auto-install-server
+</pre></div>
+<p>Place your <code>answer.toml</code> file in that directory.
+</p><p>You may then serve the file on <code>https://[HOST IP]:8000</code> like this:
+</p>
+<div class="mw-highlight mw-highlight-lang-bash mw-content-ltr" dir="ltr"><pre><span></span><span class="nb">cd</span><span class="w"> </span>/srv/proxmox/auto-install-server
+<span class="k">while</span><span class="w"> </span>true<span class="p">;</span><span class="w"> </span><span class="k">do</span><span class="w"> </span>cat<span class="w"> </span>&lt;<span class="o">(</span><span class="nb">printf</span><span class="w"> </span><span class="s2">&quot;HTTP/1.1 200 OK\n\n&quot;</span><span class="o">)</span><span class="w"> </span>answer.toml<span class="w"> </span><span class="p">|</span><span class="w"> </span>nc<span class="w"> </span>-l<span class="w"> </span>-q<span class="w"> </span><span class="m">0</span><span class="w"> </span>-p<span class="w"> </span><span class="m">8000</span><span class="p">;</span><span class="w"> </span><span class="k">done</span><span class="w"> </span><span class="p">&amp;</span>
+</pre></div>
+<p>The process will run in the background.
+</p>
+<center>
+<table class="mbox" style="border: 1px solid var(--color-success, #177860); border-left-width: 5px; background: var(--background-color-success-subtle, #dff2eb); color: var(--color-base, #000); margin: 1rem">
+<tbody><tr>
+<td class="mbox-text" width="100%">ℹ️ <b>Note</b>:  Please ensure that your connection is secured by <a rel="nofollow" class="external text" href="https://en.wikipedia.org/wiki/Transport_Layer_Security">TLS</a> through something like a <a rel="nofollow" class="external text" href="https://en.wikipedia.org/wiki/Reverse_proxy">reverse proxy</a>.
+</td></tr></tbody></table>
+</center>
+<p>To terminate the process, you can <code>kill</code> it via its job ID or its PID. For such background jobs, those can be listed via <code>jobs -l</code>.
+</p><p>For example, if the process's job ID is <code>1</code> and its PID is <code>371012</code>, you can terminate it by running either <code>kill %1</code> or <code>kill 371012</code>.
+</p><p><br />
+</p>
+<h4><span class="mw-headline" id="Serving_a_Static_Answer_File_via_Python">Serving a Static Answer File via Python</span></h4>
+<p>This option showcases how to use Python to serve a single answer file. It can be a starting point for your solution.
+</p><p>Ensure that you have <code>python3-aiohttp</code> installed:
+</p>
+<div class="mw-highlight mw-highlight-lang-bash mw-content-ltr" dir="ltr"><pre><span></span>apt<span class="w"> </span>update
+apt<span class="w"> </span>install<span class="w"> </span>python3-aiohttp
+</pre></div>
+<p>Create a directory in which the server will run and give it adequate permissions, for example: 
+</p>
+<div class="mw-highlight mw-highlight-lang-bash mw-content-ltr" dir="ltr"><pre><span></span>mkdir<span class="w"> </span>-p<span class="w"> </span>/srv/proxmox/auto-install-server
+chmod<span class="w"> </span><span class="m">700</span><span class="w"> </span>/srv/proxmox/auto-install-server
+</pre></div>
+<p>Place your <code>answer.toml</code> file in that directory.
+</p><p>Then save the following script as <code>server.py</code> in the server's directory as well:
+</p>
+<div class="mw-highlight mw-highlight-lang-python mw-content-ltr" dir="ltr"><pre><span></span><span class="kn">import</span> <span class="nn">logging</span>
+
+<span class="kn">from</span> <span class="nn">aiohttp</span> <span class="kn">import</span> <span class="n">web</span>
+
+<span class="n">routes</span> <span class="o">=</span> <span class="n">web</span><span class="o">.</span><span class="n">RouteTableDef</span><span class="p">()</span>
+
+
+<span class="nd">@routes</span><span class="o">.</span><span class="n">post</span><span class="p">(</span><span class="s2">&quot;/answer&quot;</span><span class="p">)</span>
+<span class="k">async</span> <span class="k">def</span> <span class="nf">answer</span><span class="p">(</span><span class="n">request</span><span class="p">:</span> <span class="n">web</span><span class="o">.</span><span class="n">Request</span><span class="p">):</span>
+    <span class="n">logging</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Received request from peer &#39;</span><span class="si">{</span><span class="n">request</span><span class="o">.</span><span class="n">remote</span><span class="si">}</span><span class="s2">&#39;&quot;</span><span class="p">)</span>
+
+    <span class="n">file_contents</span> <span class="o">=</span> <span class="n">app</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;answer_file&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">file_contents</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">web</span><span class="o">.</span><span class="n">Response</span><span class="p">(</span><span class="n">status</span><span class="o">=</span><span class="mi">404</span><span class="p">,</span> <span class="n">text</span><span class="o">=</span><span class="s2">&quot;not found&quot;</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">web</span><span class="o">.</span><span class="n">Response</span><span class="p">(</span><span class="n">text</span><span class="o">=</span><span class="n">file_contents</span><span class="p">)</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">&quot;__main__&quot;</span><span class="p">:</span>
+    <span class="n">app</span> <span class="o">=</span> <span class="n">web</span><span class="o">.</span><span class="n">Application</span><span class="p">()</span>
+
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">&quot;answer.toml&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">answer_file</span><span class="p">:</span>
+        <span class="n">file_contents</span> <span class="o">=</span> <span class="n">answer_file</span><span class="o">.</span><span class="n">read</span><span class="p">()</span>
+
+    <span class="n">app</span><span class="p">[</span><span class="s2">&quot;answer_file&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">file_contents</span>
+
+    <span class="n">logging</span><span class="o">.</span><span class="n">basicConfig</span><span class="p">(</span><span class="n">level</span><span class="o">=</span><span class="n">logging</span><span class="o">.</span><span class="n">INFO</span><span class="p">)</span>
+
+    <span class="n">app</span><span class="o">.</span><span class="n">add_routes</span><span class="p">(</span><span class="n">routes</span><span class="p">)</span>
+    <span class="n">web</span><span class="o">.</span><span class="n">run_app</span><span class="p">(</span><span class="n">app</span><span class="p">,</span> <span class="n">host</span><span class="o">=</span><span class="s2">&quot;0.0.0.0&quot;</span><span class="p">,</span> <span class="n">port</span><span class="o">=</span><span class="mi">8000</span><span class="p">)</span>
+</pre></div>
+<p>The server's directory should now look like this:
+</p>
+<div class="mw-highlight mw-highlight-lang-bash mw-content-ltr" dir="ltr"><pre><span></span><span class="c1"># tree -p /srv/proxmox/auto-install-server</span>
+<span class="o">[</span>drwx------<span class="o">]</span><span class="w">  </span>/srv/proxmox/auto-install-server
+├──<span class="w"> </span><span class="o">[</span>-rw-r--r--<span class="o">]</span><span class="w">  </span>answer.toml
+└──<span class="w"> </span><span class="o">[</span>-rw-r--r--<span class="o">]</span><span class="w">  </span>server.py
+
+<span class="m">1</span><span class="w"> </span>directory,<span class="w"> </span><span class="m">2</span><span class="w"> </span>files
+</pre></div>
+<p>You may now serve the answer file on <code>https://[HOST IP]:8000/answer</code> by starting the server with Python:
+</p>
+<div class="mw-highlight mw-highlight-lang-bash mw-content-ltr" dir="ltr"><pre><span></span><span class="nb">cd</span><span class="w"> </span>/srv/proxmox/auto-install-server
+python3<span class="w"> </span>server.py
+</pre></div>
+<p>The server will run in the foreground and can be terminated by hitting <code>CTRL+C</code> in the console.
+</p>
+<center>
+<table class="mbox" style="border: 1px solid var(--color-success, #177860); border-left-width: 5px; background: var(--background-color-success-subtle, #dff2eb); color: var(--color-base, #000); margin: 1rem">
+<tbody><tr>
+<td class="mbox-text" width="100%">ℹ️ <b>Note</b>:  Please ensure that your connection is secured by <a rel="nofollow" class="external text" href="https://en.wikipedia.org/wiki/Transport_Layer_Security">TLS</a> through something like a <a rel="nofollow" class="external text" href="https://en.wikipedia.org/wiki/Reverse_proxy">reverse proxy</a>.
+</td></tr></tbody></table>
+</center>
+<h4><span class="mw-headline" id="Serving_Answer_Files_Depending_on_MAC_Address_via_Python">Serving Answer Files Depending on MAC Address via Python</span></h4>
+<p>This is a slightly more advanced example that can dynamically serve answer files depending on the MAC address of the host that made the request. This is achieved by reading the JSON data from the HTTP POST request.
+</p><p>Ensure that you have <code>python3-aiohttp</code> and <code>python3-tomlkit</code> installed:
+</p>
+<div class="mw-highlight mw-highlight-lang-bash mw-content-ltr" dir="ltr"><pre><span></span>apt<span class="w"> </span>update
+apt<span class="w"> </span>install<span class="w"> </span>python3-aiohttp<span class="w"> </span>python3-tomlkit
+</pre></div>
+<p>Create a directory in which the server will run and give it adequate permissions, for example: 
+</p>
+<div class="mw-highlight mw-highlight-lang-bash mw-content-ltr" dir="ltr"><pre><span></span>mkdir<span class="w"> </span>-p<span class="w"> </span>/srv/proxmox/auto-install-server
+chmod<span class="w"> </span><span class="m">700</span><span class="w"> </span>/srv/proxmox/auto-install-server
+</pre></div>
+<p>Before you can run the server below, you <b>must</b> set up the following:
+</p>
+<ul><li>Place a file named <code>default.toml</code> in the server's directory.</li></ul>
+<dl><dd>This is the fallback answer file that will be used if no MAC address match was found.</dd></dl>
+<ul><li>Create a directory named <code>answers</code> in the server's directory.</li></ul>
+<dl><dd>This directory will contain the answer files associated with each MAC address.</dd></dl>
+<p>You may then add as many answer files to the <code>answers</code> directory as you want.
+</p>
+<ul><li>Each file must be named after the MAC address it is associated with and also end with <code>.toml</code>.</li></ul>
+<dl><dd>For example: <code>BC:24:11:AB:12:21.toml</code></dd></dl>
+<p>Then save the following script as <code>server.py</code> in the server's directory as well:
+</p>
+<div class="mw-highlight mw-highlight-lang-python mw-content-ltr" dir="ltr"><pre><span></span><span class="kn">import</span> <span class="nn">logging</span>
+<span class="kn">import</span> <span class="nn">json</span>
+<span class="kn">import</span> <span class="nn">pathlib</span>
+
+<span class="k">try</span><span class="p">:</span>
+    <span class="kn">import</span> <span class="nn">tomlkit</span>
+    <span class="kn">from</span> <span class="nn">aiohttp</span> <span class="kn">import</span> <span class="n">web</span>
+<span class="k">except</span> <span class="ne">ImportError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+    <span class="kn">import</span> <span class="nn">sys</span>
+
+    <span class="n">message</span> <span class="o">=</span> <span class="s2">&quot;&quot;&quot;Could not import required packages.</span>
+<span class="s2">Please ensure you&#39;ve installed all necessary packages first!</span>
+
+<span class="s2">On Debian-based distributions, you should be able to install them via:</span>
+
+<span class="se">\t</span><span class="s2">apt update</span>
+<span class="se">\t</span><span class="s2">apt install python3-aiohttp python3-tomlkit&quot;&quot;&quot;</span>
+
+    <span class="nb">print</span><span class="p">(</span><span class="n">message</span><span class="p">,</span> <span class="n">file</span><span class="o">=</span><span class="n">sys</span><span class="o">.</span><span class="n">stderr</span><span class="p">)</span>
+
+    <span class="k">raise</span> <span class="n">e</span>
+
+<span class="n">DEFAULT_ANSWER_FILE_PATH</span> <span class="o">=</span> <span class="n">pathlib</span><span class="o">.</span><span class="n">Path</span><span class="p">(</span><span class="s2">&quot;./default.toml&quot;</span><span class="p">)</span>
+<span class="n">ANSWER_FILE_DIR</span> <span class="o">=</span> <span class="n">pathlib</span><span class="o">.</span><span class="n">Path</span><span class="p">(</span><span class="s2">&quot;./answers/&quot;</span><span class="p">)</span>
+
+<span class="n">routes</span> <span class="o">=</span> <span class="n">web</span><span class="o">.</span><span class="n">RouteTableDef</span><span class="p">()</span>
+
+
+<span class="nd">@routes</span><span class="o">.</span><span class="n">post</span><span class="p">(</span><span class="s2">&quot;/answer&quot;</span><span class="p">)</span>
+<span class="k">async</span> <span class="k">def</span> <span class="nf">answer</span><span class="p">(</span><span class="n">request</span><span class="p">:</span> <span class="n">web</span><span class="o">.</span><span class="n">Request</span><span class="p">):</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">request_data</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="k">await</span> <span class="n">request</span><span class="o">.</span><span class="n">text</span><span class="p">())</span>
+    <span class="k">except</span> <span class="n">json</span><span class="o">.</span><span class="n">JSONDecodeError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">web</span><span class="o">.</span><span class="n">Response</span><span class="p">(</span>
+            <span class="n">status</span><span class="o">=</span><span class="mi">500</span><span class="p">,</span>
+            <span class="n">text</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;Internal Server Error: failed to parse request contents: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span>
+        <span class="p">)</span>
+
+    <span class="n">logging</span><span class="o">.</span><span class="n">info</span><span class="p">(</span>
+        <span class="sa">f</span><span class="s2">&quot;Request data for peer &#39;</span><span class="si">{</span><span class="n">request</span><span class="o">.</span><span class="n">remote</span><span class="si">}</span><span class="s2">&#39;:</span><span class="se">\n</span><span class="s2">&quot;</span>
+        <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">request_data</span><span class="p">,</span><span class="w"> </span><span class="n">indent</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span>
+    <span class="p">)</span>
+
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">answer</span> <span class="o">=</span> <span class="n">create_answer</span><span class="p">(</span><span class="n">request_data</span><span class="p">)</span>
+
+        <span class="n">logging</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Answer file for peer &#39;</span><span class="si">{</span><span class="n">request</span><span class="o">.</span><span class="n">remote</span><span class="si">}</span><span class="s2">&#39;:</span><span class="se">\n</span><span class="si">{</span><span class="n">answer</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+        <span class="k">return</span> <span class="n">web</span><span class="o">.</span><span class="n">Response</span><span class="p">(</span><span class="n">text</span><span class="o">=</span><span class="n">answer</span><span class="p">)</span>
+    <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+        <span class="n">logging</span><span class="o">.</span><span class="n">exception</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;failed to create answer: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">web</span><span class="o">.</span><span class="n">Response</span><span class="p">(</span><span class="n">status</span><span class="o">=</span><span class="mi">500</span><span class="p">,</span> <span class="n">text</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;Internal Server Error: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+
+<span class="k">def</span> <span class="nf">create_answer</span><span class="p">(</span><span class="n">request_data</span><span class="p">:</span> <span class="nb">dict</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">DEFAULT_ANSWER_FILE_PATH</span><span class="p">)</span> <span class="k">as</span> <span class="n">file</span><span class="p">:</span>
+        <span class="n">answer</span> <span class="o">=</span> <span class="n">tomlkit</span><span class="o">.</span><span class="n">parse</span><span class="p">(</span><span class="n">file</span><span class="o">.</span><span class="n">read</span><span class="p">())</span>
+
+    <span class="k">for</span> <span class="n">nic</span> <span class="ow">in</span> <span class="n">request_data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;network_interfaces&quot;</span><span class="p">,</span> <span class="p">[]):</span>
+        <span class="k">if</span> <span class="s2">&quot;mac&quot;</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">nic</span><span class="p">:</span>
+            <span class="k">continue</span>
+
+        <span class="n">answer_mac</span> <span class="o">=</span> <span class="n">lookup_answer_for_mac</span><span class="p">(</span><span class="n">nic</span><span class="p">[</span><span class="s2">&quot;mac&quot;</span><span class="p">])</span>
+        <span class="k">if</span> <span class="n">answer_mac</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">answer</span> <span class="o">=</span> <span class="n">answer_mac</span>
+
+    <span class="k">return</span> <span class="n">tomlkit</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">answer</span><span class="p">)</span>
+
+
+<span class="k">def</span> <span class="nf">lookup_answer_for_mac</span><span class="p">(</span><span class="n">mac</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">tomlkit</span><span class="o">.</span><span class="n">TOMLDocument</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="n">mac</span> <span class="o">=</span> <span class="n">mac</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+
+    <span class="k">for</span> <span class="n">filename</span> <span class="ow">in</span> <span class="n">ANSWER_FILE_DIR</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="s2">&quot;*.toml&quot;</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">filename</span><span class="o">.</span><span class="n">name</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="n">mac</span><span class="p">):</span>
+            <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">filename</span><span class="p">)</span> <span class="k">as</span> <span class="n">mac_file</span><span class="p">:</span>
+                <span class="k">return</span> <span class="n">tomlkit</span><span class="o">.</span><span class="n">parse</span><span class="p">(</span><span class="n">mac_file</span><span class="o">.</span><span class="n">read</span><span class="p">())</span>
+
+
+<span class="k">def</span> <span class="nf">assert_default_answer_file_exists</span><span class="p">():</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">DEFAULT_ANSWER_FILE_PATH</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
+        <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">&quot;Default answer file &#39;</span><span class="si">{</span><span class="n">DEFAULT_ANSWER_FILE_PATH</span><span class="si">}</span><span class="s2">&#39; does not exist&quot;</span>
+        <span class="p">)</span>
+
+
+<span class="k">def</span> <span class="nf">assert_default_answer_file_parseable</span><span class="p">():</span>
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">DEFAULT_ANSWER_FILE_PATH</span><span class="p">)</span> <span class="k">as</span> <span class="n">file</span><span class="p">:</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">tomlkit</span><span class="o">.</span><span class="n">parse</span><span class="p">(</span><span class="n">file</span><span class="o">.</span><span class="n">read</span><span class="p">())</span>
+        <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span>
+                <span class="s2">&quot;Could not parse default answer file &quot;</span>
+                <span class="sa">f</span><span class="s2">&quot;&#39;</span><span class="si">{</span><span class="n">DEFAULT_ANSWER_FILE_PATH</span><span class="si">}</span><span class="s2">&#39;:</span><span class="se">\n</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&quot;</span>
+            <span class="p">)</span>
+
+
+<span class="k">def</span> <span class="nf">assert_answer_dir_exists</span><span class="p">():</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">ANSWER_FILE_DIR</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
+        <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Answer file directory &#39;</span><span class="si">{</span><span class="n">ANSWER_FILE_DIR</span><span class="si">}</span><span class="s2">&#39; does not exist&quot;</span><span class="p">)</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">&quot;__main__&quot;</span><span class="p">:</span>
+    <span class="n">assert_default_answer_file_exists</span><span class="p">()</span>
+    <span class="n">assert_answer_dir_exists</span><span class="p">()</span>
+    <span class="n">assert_default_answer_file_parseable</span><span class="p">()</span>
+
+    <span class="n">app</span> <span class="o">=</span> <span class="n">web</span><span class="o">.</span><span class="n">Application</span><span class="p">()</span>
+
+    <span class="n">logging</span><span class="o">.</span><span class="n">basicConfig</span><span class="p">(</span><span class="n">level</span><span class="o">=</span><span class="n">logging</span><span class="o">.</span><span class="n">INFO</span><span class="p">)</span>
+
+    <span class="n">app</span><span class="o">.</span><span class="n">add_routes</span><span class="p">(</span><span class="n">routes</span><span class="p">)</span>
+    <span class="n">web</span><span class="o">.</span><span class="n">run_app</span><span class="p">(</span><span class="n">app</span><span class="p">,</span> <span class="n">host</span><span class="o">=</span><span class="s2">&quot;0.0.0.0&quot;</span><span class="p">,</span> <span class="n">port</span><span class="o">=</span><span class="mi">8000</span><span class="p">)</span>
+</pre></div>
+<p>The server's directory should now look like this:
+</p>
+<div class="mw-highlight mw-highlight-lang-bash mw-content-ltr" dir="ltr"><pre><span></span><span class="c1"># tree -p /srv/proxmox/auto-install-server</span>
+<span class="o">[</span>drwx------<span class="o">]</span><span class="w">  </span>/srv/proxmox/auto-install-server
+├──<span class="w"> </span><span class="o">[</span>drwxr-xr-x<span class="o">]</span><span class="w">  </span>answers
+│<span class="w">&#160;&#160; </span>├──<span class="w"> </span><span class="o">[</span>-rw-r--r--<span class="o">]</span><span class="w">  </span>BC:24:11:AB:12:21.toml
+│<span class="w">&#160;&#160; </span>├──<span class="w"> </span><span class="o">[</span>-rw-r--r--<span class="o">]</span><span class="w">  </span>BC:24:11:BE:F2:A2.toml
+│<span class="w">&#160;&#160; </span>└──<span class="w"> </span><span class="o">[</span>-rw-r--r--<span class="o">]</span><span class="w">  </span>BC:24:11:DC:CD:21.toml
+├──<span class="w"> </span><span class="o">[</span>-rw-r--r--<span class="o">]</span><span class="w">  </span>default.toml
+└──<span class="w"> </span><span class="o">[</span>-rw-r--r--<span class="o">]</span><span class="w">  </span>server.py
+
+<span class="m">2</span><span class="w"> </span>directories,<span class="w"> </span><span class="m">5</span><span class="w"> </span>files
+</pre></div>
+<p>You may now serve your answer files on <code>https://[HOST IP]:8000/answer</code> by starting the server with Python:
+</p>
+<div class="mw-highlight mw-highlight-lang-bash mw-content-ltr" dir="ltr"><pre><span></span><span class="nb">cd</span><span class="w"> </span>/srv/proxmox/auto-install-server
+python3<span class="w"> </span>server.py
+</pre></div>
+<p>The server will run in the foreground and can be terminated by hitting <code>CTRL+C</code> in the console.
+</p>
+<center>
+<table class="mbox" style="border: 1px solid var(--color-success, #177860); border-left-width: 5px; background: var(--background-color-success-subtle, #dff2eb); color: var(--color-base, #000); margin: 1rem">
+<tbody><tr>
+<td class="mbox-text" width="100%">ℹ️ <b>Note</b>:  Please ensure that your connection is secured by <a rel="nofollow" class="external text" href="https://en.wikipedia.org/wiki/Transport_Layer_Security">TLS</a> through something like a <a rel="nofollow" class="external text" href="https://en.wikipedia.org/wiki/Reverse_proxy">reverse proxy</a>.
+</td></tr></tbody></table>
+</center>
+<h2><span class="mw-headline" id="Third_party_tools">Third party tools</span></h2>
+<p>The following third-party tools around the Proxmox Automated Installation might be useful:
+</p>
+<ul><li><a rel="nofollow" class="external free" href="https://github.com/natankeddem/autopve">https://github.com/natankeddem/autopve</a> Answer file server with web-based GUI</li></ul>
+<h2><span class="mw-headline" id="Troubleshooting">Troubleshooting</span></h2>
+<p>If the installation fails for some reason, it will drop into a shell (unless the <code>reboot-on-error</code> option in the answer file is set to <code>true</code>). This gives you the chance to troubleshoot what went wrong.
+</p><p>The log files of interest will most likely be:
+</p>
+<ul><li><code>/tmp/fetch_answer.log</code> — the steps to retrieve an answer file</li>
+<li><code>/tmp/auto_installer</code> — parsing of the answer file, matching of hardware to use</li>
+<li><code>/tmp/install-low-level-start-session.log</code> — the actual installation process</li></ul>
+<h2><span class="mw-headline" id="Code_listings">Code listings</span></h2>
+<h3><span class="mw-headline" id="System_information_POST_data">System information POST data</span></h3>
+<p>The actual contents of the DMI information (<code>"dmi"</code> key) might vary wildly, depending on the system. The keys itself are guaranteed to be present, but the values depend on the manufacturer and firmware of the system. 
+</p>
+<div class="mw-highlight mw-highlight-lang-json mw-content-ltr" dir="ltr"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">&quot;$schema&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">&quot;version&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;1.0&quot;</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">&quot;product&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">&quot;fullname&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Proxmox VE&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;product&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;pve&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;enable_btrfs&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">&quot;iso&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">&quot;release&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;8.2&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;isorelease&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;2&quot;</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">&quot;dmi&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">&quot;system&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">&quot;serial&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;900030XXXX&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;RS700-E11-RS12U 1HE Intel Dual-CPU RI2112-ASXSN Server&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;sku&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;SKU&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;uuid&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;6fb36fd4-77a1-57e6-13ae-XXXXXXcb48d7&quot;</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">&quot;baseboard&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Z13PP-D32 Series&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;asset_tag&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;To be filled by O.E.M.&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;serial&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;23041870000XXXX&quot;</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">&quot;chassis&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">&quot;asset_tag&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;To be filled by O.E.M.&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;serial&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;I02308XXXX&quot;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">&quot;network_interfaces&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">&quot;link&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;enp6s18&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;mac&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;00:10:20:30:40:50&quot;</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">&quot;link&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;enp6s19&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;mac&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;11:22:33:44:55:66&quot;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">]</span>
+<span class="p">}</span>
+</pre></div>
+<h3><span class="mw-headline" id="Post-installation_webhook_JSON_example">Post-installation webhook JSON example</span></h3>
+<p>The system has multiple disks and network interfaces, was installed using ext4 as a file system on the first disk and the first network interface is used as management interface.
+</p>
+<div class="mw-highlight mw-highlight-lang-json mw-content-ltr" dir="ltr"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">&quot;$schema&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">&quot;version&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;1.2&quot;</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">&quot;debian-version&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;12.5&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;product&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">&quot;fullname&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Proxmox VE&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;short&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;pve&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;version&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;8.2.2&quot;</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">&quot;iso&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">&quot;release&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;8.2&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;isorelease&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;1&quot;</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">&quot;kernel-version&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">&quot;sysname&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Linux&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;release&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;6.8.4-2-pve&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;version&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;#1 SMP PREEMPT_DYNAMIC PMX 6.8.4-2 (2024-04-10T17:36Z)&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;machine&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;x86_64&quot;</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">&quot;boot-info&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">&quot;mode&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;efi&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;secureboot&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">&quot;cpu-info&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">&quot;cores&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;cpus&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;flags&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy svm cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw perfctr_core ssbd ibpb stibp vmmcall fsgsbase tsc_adjust bmi1 avx2 smep bmi2 rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 clzero xsaveerptr wbnoinvd arat npt lbrv nrip_save tsc_scale vmcb_clean flushbyasid pausefilter pfthreshold v_vmsave_vmload vgif umip rdpid arch_capabilities&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;hvm&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;model&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;AMD Ryzen 7 3700X 8-Core Processor&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;sockets&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">&quot;dmi&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">&quot;system&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">&quot;serial&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;sku&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;uuid&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;b2fd1aa2-dc6e-4d8f-ad67-6dcc31984938&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Standard PC (Q35 + ICH9, 2009)&quot;</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">&quot;baseboard&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{},</span>
+<span class="w">    </span><span class="nt">&quot;chassis&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">&quot;asset_tag&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;serial&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;&quot;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">&quot;filesystem&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;ext4&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;fqdn&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;host.domain&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;machine-id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;b8737afea804482697ffe04db69c73d1&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;reboot-mode&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;reboot&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;disks&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">&quot;size&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">8589934592</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;is-bootdisk&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;udev-properties&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">&quot;CURRENT_TAGS&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;:systemd:&quot;</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">&quot;DEVLINKS&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;/dev/disk/by-path/virtio-pci-0000:06:0a.0 /dev/disk/by-diskseq/9 /dev/disk/by-path/pci-0000:06:0a.0&quot;</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">&quot;DEVNAME&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;/dev/vda&quot;</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">&quot;DEVPATH&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;/devices/pci0000:00/0000:00:1e.0/0000:05:01.0/0000:06:0a.0/virtio0/block/vda&quot;</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">&quot;DEVTYPE&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;disk&quot;</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">&quot;DISKSEQ&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;9&quot;</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">&quot;ID_PATH&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;pci-0000:06:0a.0&quot;</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">&quot;ID_PATH_TAG&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;pci-0000_06_0a_0&quot;</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">&quot;MAJOR&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;253&quot;</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">&quot;MINOR&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;0&quot;</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">&quot;SUBSYSTEM&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;block&quot;</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">&quot;TAGS&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;:systemd:&quot;</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">&quot;USEC_INITIALIZED&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;3291667&quot;</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">&quot;size&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">8589934592</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;udev-properties&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">&quot;DEVNAME&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;/dev/vdb&quot;</span><span class="p">,</span>
+<span class="w">        </span><span class="p">[</span><span class="err">..</span><span class="p">]</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="nt">&quot;network-interfaces&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;lan&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;mac&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;00:10:20:30:40:50&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;address&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;10.0.0.2/24&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;is-management&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;is-pinned&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;udev-properties&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">&quot;CURRENT_TAGS&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;:systemd:&quot;</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">&quot;DEVPATH&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;/devices/pci0000:00/0000:00:1e.0/0000:05:01.0/0000:06:12.0/virtio6/net/enp6s18&quot;</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">&quot;ID_BUS&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;pci&quot;</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">&quot;ID_MODEL_FROM_DATABASE&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Virtio network device&quot;</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">&quot;ID_MODEL_ID&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;0x1000&quot;</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">&quot;ID_NET_DRIVER&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;virtio_net&quot;</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">&quot;ID_NET_LINK_FILE&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;/usr/lib/systemd/network/99-default.link&quot;</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">&quot;ID_NET_NAME&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;enp6s18&quot;</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">&quot;ID_NET_NAME_MAC&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;enxdeadffc2635e&quot;</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">&quot;ID_NET_NAME_PATH&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;enp6s18&quot;</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">&quot;ID_NET_NAMING_SCHEME&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;v252&quot;</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">&quot;ID_PATH&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;pci-0000:06:12.0&quot;</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">&quot;ID_PATH_TAG&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;pci-0000_06_12_0&quot;</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">&quot;ID_PCI_CLASS_FROM_DATABASE&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Network controller&quot;</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">&quot;ID_PCI_SUBCLASS_FROM_DATABASE&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Ethernet controller&quot;</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">&quot;ID_VENDOR_FROM_DATABASE&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Red Hat, Inc.&quot;</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">&quot;ID_VENDOR_ID&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;0x1af4&quot;</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">&quot;IFINDEX&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;2&quot;</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">&quot;INTERFACE&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;enp6s18&quot;</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">&quot;SUBSYSTEM&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;net&quot;</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">&quot;SYSTEMD_ALIAS&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;/sys/subsystem/net/devices/enp6s18&quot;</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">&quot;TAGS&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;:systemd:&quot;</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">&quot;USEC_INITIALIZED&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;3315145&quot;</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;wan&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;mac&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;11:22:33:44:55:66&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;is-pinned&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;udev-properties&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">&quot;INTERFACE&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;enp6s19&quot;</span><span class="p">,</span>
+<span class="w">        </span><span class="p">[</span><span class="err">..</span><span class="p">]</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="nt">&quot;ssh-public-host-keys&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">&quot;ecdsa&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;ecdsa-sha2-nistp256 [..] root@host.domain&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;ed25519&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;ssh-ed25519 [..] root@host.domain&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;rsa&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;ssh-rsa [..] root@host.domain&quot;</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+<!-- 
+NewPP limit report
+Cached time: 20261117164654
+Cache expiry: 86400
+Reduced expiry: false
+Complications: [show‐toc]
+CPU time usage: 0.059 seconds
+Real time usage: 1.456 seconds
+Preprocessor visited node count: 490/1000000
+Post‐expand include size: 9306/2097152 bytes
+Template argument size: 3489/2097152 bytes
+Highest expansion depth: 3/100
+Expensive parser function count: 35/100
+Unstrip recursion depth: 0/20
+Unstrip post‐expand size: 80507/5000000 bytes
+-->
+<!--
+Transclusion expansion time report (%,ms,calls,template)
+100.00% 1329.267      1 -total
+  0.06%    0.782     21 Template:Note
+-->
+
+<!-- Saved in parser cache with key wikidb-mw_:pcache:idhash:1891-0!canonical and timestamp 20261117164654 and revision id 12642. Rendering was triggered because: page-view
+ -->
+</div>
+<div class="printfooter" data-nosnippet="">Retrieved from "<a dir="ltr" href="https://pve.proxmox.com/mediawiki/index.php?title=Automated_Installation&amp;oldid=12642">https://pve.proxmox.com/mediawiki/index.php?title=Automated_Installation&amp;oldid=12642</a>"</div></div>
+		<div id="catlinks" class="catlinks" data-mw="interface"><div id="mw-normal-catlinks" class="mw-normal-catlinks"><a href="/wiki/Special:Categories" title="Special:Categories">Category</a>: <ul><li><a href="/wiki/Category:HOWTO" title="Category:HOWTO">HOWTO</a></li></ul></div></div>
+	</div>
+</div>
+<div id='mw-data-after-content'>
+	<div class="mw-cookiewarning-container"><div class="mw-cookiewarning-text"><span>Cookies help us deliver our services. By using our services, you agree to our use of cookies.</span></div><form method="POST"><div class='oo-ui-layout oo-ui-horizontalLayout'><span class='oo-ui-widget oo-ui-widget-enabled oo-ui-buttonElement oo-ui-buttonElement-framed oo-ui-labelElement oo-ui-flaggedElement-progressive oo-ui-buttonWidget'><a role='button' tabindex='0' href='https://www.proxmox.com/en/privacy-policy' rel='nofollow' class='oo-ui-buttonElement-button'><span class='oo-ui-iconElement-icon oo-ui-iconElement-noIcon oo-ui-image-progressive'></span><span class='oo-ui-labelElement-label'>More information</span><span class='oo-ui-indicatorElement-indicator oo-ui-indicatorElement-noIndicator oo-ui-image-progressive'></span></a></span><span class='oo-ui-widget oo-ui-widget-enabled oo-ui-inputWidget oo-ui-buttonElement oo-ui-buttonElement-framed oo-ui-labelElement oo-ui-flaggedElement-primary oo-ui-flaggedElement-progressive oo-ui-buttonInputWidget'><button type='submit' tabindex='0' name='disablecookiewarning' value='OK' class='oo-ui-inputWidget-input oo-ui-buttonElement-button'><span class='oo-ui-iconElement-icon oo-ui-iconElement-noIcon oo-ui-image-invert'></span><span class='oo-ui-labelElement-label'>OK</span><span class='oo-ui-indicatorElement-indicator oo-ui-indicatorElement-noIndicator oo-ui-image-invert'></span></button></span></div></form></div>
+</div>
+
+<div id="mw-navigation">
+	<h2>Navigation menu</h2>
+	<div id="mw-head">
+		
+<nav id="p-personal" class="mw-portlet mw-portlet-personal vector-user-menu-legacy vector-menu" aria-labelledby="p-personal-label"  >
+	<h3
+		id="p-personal-label"
+		
+		class="vector-menu-heading "
+	>
+		<span class="vector-menu-heading-label">Personal tools</span>
+	</h3>
+	<div class="vector-menu-content">
+		
+		<ul class="vector-menu-content-list">
+			
+			<li id="pt-login" class="mw-list-item"><a href="/mediawiki/index.php?title=Special:UserLogin&amp;returnto=Automated+Installation" title="You are encouraged to log in; however, it is not mandatory [o]" accesskey="o"><span>Log in</span></a></li>
+		</ul>
+		
+	</div>
+</nav>
+
+		<div id="left-navigation">
+			
+<nav id="p-namespaces" class="mw-portlet mw-portlet-namespaces vector-menu-tabs vector-menu-tabs-legacy vector-menu" aria-labelledby="p-namespaces-label"  >
+	<h3
+		id="p-namespaces-label"
+		
+		class="vector-menu-heading "
+	>
+		<span class="vector-menu-heading-label">Namespaces</span>
+	</h3>
+	<div class="vector-menu-content">
+		
+		<ul class="vector-menu-content-list">
+			
+			<li id="ca-nstab-main" class="selected mw-list-item"><a href="/wiki/Automated_Installation" title="View the content page [c]" accesskey="c"><span>Page</span></a></li><li id="ca-talk" class="new mw-list-item"><a href="/mediawiki/index.php?title=Talk:Automated_Installation&amp;action=edit&amp;redlink=1" rel="discussion" class="new" title="Discussion about the content page (page does not exist) [t]" accesskey="t"><span>Discussion</span></a></li>
+		</ul>
+		
+	</div>
+</nav>
+
+			
+<nav id="p-variants" class="mw-portlet mw-portlet-variants emptyPortlet vector-menu-dropdown vector-menu" aria-labelledby="p-variants-label"  >
+	<input type="checkbox"
+		id="p-variants-checkbox"
+		role="button"
+		aria-haspopup="true"
+		data-event-name="ui.dropdown-p-variants"
+		class="vector-menu-checkbox"
+		aria-labelledby="p-variants-label"
+	>
+	<label
+		id="p-variants-label"
+		
+		class="vector-menu-heading "
+	>
+		<span class="vector-menu-heading-label">English</span>
+	</label>
+	<div class="vector-menu-content">
+		
+		<ul class="vector-menu-content-list">
+			
+			
+		</ul>
+		
+	</div>
+</nav>
+
+		</div>
+		<div id="right-navigation">
+			
+<nav id="p-views" class="mw-portlet mw-portlet-views vector-menu-tabs vector-menu-tabs-legacy vector-menu" aria-labelledby="p-views-label"  >
+	<h3
+		id="p-views-label"
+		
+		class="vector-menu-heading "
+	>
+		<span class="vector-menu-heading-label">Views</span>
+	</h3>
+	<div class="vector-menu-content">
+		
+		<ul class="vector-menu-content-list">
+			
+			<li id="ca-view" class="selected mw-list-item"><a href="/wiki/Automated_Installation"><span>Read</span></a></li><li id="ca-viewsource" class="mw-list-item"><a href="/mediawiki/index.php?title=Automated_Installation&amp;action=edit" title="This page is protected.&#10;You can view its source [e]" accesskey="e"><span>View source</span></a></li><li id="ca-history" class="mw-list-item"><a href="/mediawiki/index.php?title=Automated_Installation&amp;action=history" title="Past revisions of this page [h]" accesskey="h"><span>View history</span></a></li>
+		</ul>
+		
+	</div>
+</nav>
+
+			
+<nav id="p-cactions" class="mw-portlet mw-portlet-cactions emptyPortlet vector-menu-dropdown vector-menu" aria-labelledby="p-cactions-label"  title="More options" >
+	<input type="checkbox"
+		id="p-cactions-checkbox"
+		role="button"
+		aria-haspopup="true"
+		data-event-name="ui.dropdown-p-cactions"
+		class="vector-menu-checkbox"
+		aria-labelledby="p-cactions-label"
+	>
+	<label
+		id="p-cactions-label"
+		
+		class="vector-menu-heading "
+	>
+		<span class="vector-menu-heading-label">More</span>
+	</label>
+	<div class="vector-menu-content">
+		
+		<ul class="vector-menu-content-list">
+			
+			
+		</ul>
+		
+	</div>
+</nav>
+
+			
+<div id="p-search" role="search" class="vector-search-box-vue  vector-search-box-show-thumbnail vector-search-box-auto-expand-width vector-search-box">
+	<h3 >Search</h3>
+	<form action="/mediawiki/index.php" id="searchform" class="vector-search-box-form">
+		<div id="simpleSearch"
+			class="vector-search-box-inner"
+			 data-search-loc="header-navigation">
+			<input class="vector-search-box-input"
+				 type="search" name="search" placeholder="Search Proxmox VE" aria-label="Search Proxmox VE" autocapitalize="sentences" title="Search Proxmox VE [f]" accesskey="f" id="searchInput"
+			>
+			<input type="hidden" name="title" value="Special:Search">
+			<input id="mw-searchButton"
+				 class="searchButton mw-fallbackSearchButton" type="submit" name="fulltext" title="Search the pages for this text" value="Search">
+			<input id="searchButton"
+				 class="searchButton" type="submit" name="go" title="Go to a page with this exact name if it exists" value="Go">
+		</div>
+	</form>
+</div>
+
+		</div>
+	</div>
+	
+<div id="mw-panel" class="vector-legacy-sidebar">
+	<div id="p-logo" role="banner">
+		<a class="mw-wiki-logo" href="/wiki/Main_Page"
+			title="Visit the main page"></a>
+	</div>
+	
+<nav id="p-navigation" class="mw-portlet mw-portlet-navigation vector-menu-portal portal vector-menu" aria-labelledby="p-navigation-label"  >
+	<h3
+		id="p-navigation-label"
+		
+		class="vector-menu-heading "
+	>
+		<span class="vector-menu-heading-label">Navigation</span>
+	</h3>
+	<div class="vector-menu-content">
+		
+		<ul class="vector-menu-content-list">
+			
+			<li id="n-Proxmox-VE" class="mw-list-item"><a href="/wiki/Main_Page"><span>Proxmox VE</span></a></li><li id="n-Documentation-(current)" class="mw-list-item"><a href="https://pve.proxmox.com/pve-docs/" rel="nofollow"><span>Documentation (current)</span></a></li><li id="n-Documentation-(8.x)" class="mw-list-item"><a href="https://pve.proxmox.com/pve-docs-8/" rel="nofollow"><span>Documentation (8.x)</span></a></li><li id="n-Downloads" class="mw-list-item"><a href="/wiki/Downloads"><span>Downloads</span></a></li><li id="n-Installation" class="mw-list-item"><a href="/wiki/Installation"><span>Installation</span></a></li><li id="n-Get-support" class="mw-list-item"><a href="/wiki/Get_support"><span>Get support</span></a></li>
+		</ul>
+		
+	</div>
+</nav>
+
+	
+<nav id="p-Sites" class="mw-portlet mw-portlet-Sites vector-menu-portal portal vector-menu" aria-labelledby="p-Sites-label"  >
+	<h3
+		id="p-Sites-label"
+		
+		class="vector-menu-heading "
+	>
+		<span class="vector-menu-heading-label">Sites</span>
+	</h3>
+	<div class="vector-menu-content">
+		
+		<ul class="vector-menu-content-list">
+			
+			<li id="n-proxmox.com" class="mw-list-item"><a href="https://www.proxmox.com" rel="nofollow"><span>proxmox.com</span></a></li><li id="n-Support-forum" class="mw-list-item"><a href="https://forum.proxmox.com" rel="nofollow"><span>Support forum</span></a></li><li id="n-Bugtracker" class="mw-list-item"><a href="https://bugzilla.proxmox.com" rel="nofollow"><span>Bugtracker</span></a></li><li id="n-Source-code" class="mw-list-item"><a href="https://git.proxmox.com" rel="nofollow"><span>Source code</span></a></li><li id="n-FAQ" class="mw-list-item"><a href="https://pve.proxmox.com/wiki/FAQ" rel="nofollow"><span>FAQ</span></a></li>
+		</ul>
+		
+	</div>
+</nav>
+
+<nav id="p-tb" class="mw-portlet mw-portlet-tb vector-menu-portal portal vector-menu" aria-labelledby="p-tb-label"  >
+	<h3
+		id="p-tb-label"
+		
+		class="vector-menu-heading "
+	>
+		<span class="vector-menu-heading-label">Tools</span>
+	</h3>
+	<div class="vector-menu-content">
+		
+		<ul class="vector-menu-content-list">
+			
+			<li id="t-whatlinkshere" class="mw-list-item"><a href="/wiki/Special:WhatLinksHere/Automated_Installation" title="A list of all wiki pages that link here [j]" accesskey="j"><span>What links here</span></a></li><li id="t-recentchangeslinked" class="mw-list-item"><a href="/wiki/Special:RecentChangesLinked/Automated_Installation" rel="nofollow" title="Recent changes in pages linked from this page [k]" accesskey="k"><span>Related changes</span></a></li><li id="t-specialpages" class="mw-list-item"><a href="/wiki/Special:SpecialPages" title="A list of all special pages [q]" accesskey="q"><span>Special pages</span></a></li><li id="t-print" class="mw-list-item"><a href="javascript:print();" rel="alternate" title="Printable version of this page [p]" accesskey="p"><span>Printable version</span></a></li><li id="t-permalink" class="mw-list-item"><a href="/mediawiki/index.php?title=Automated_Installation&amp;oldid=12642" title="Permanent link to this revision of this page"><span>Permanent link</span></a></li><li id="t-info" class="mw-list-item"><a href="/mediawiki/index.php?title=Automated_Installation&amp;action=info" title="More information about this page"><span>Page information</span></a></li><li id="t-cite" class="mw-list-item"><a href="/mediawiki/index.php?title=Special:CiteThisPage&amp;page=Automated_Installation&amp;id=12642&amp;wpFormIdentifier=titleform" title="Information on how to cite this page"><span>Cite this page</span></a></li>
+		</ul>
+		
+	</div>
+</nav>
+
+	
+</div>
+
+</div>
+
+<footer id="footer" class="mw-footer" >
+	<ul id="footer-info">
+	<li id="footer-info-lastmod"> This page was last edited on 13 October 2026, at 13:31.</li>
+</ul>
+
+	<ul id="footer-places">
+	<li id="footer-places-privacy"><a href="/wiki/Proxmox_VE:Privacy_policy">Privacy policy</a></li>
+	<li id="footer-places-about"><a href="/wiki/Proxmox_VE:About">About Proxmox VE</a></li>
+	<li id="footer-places-disclaimers"><a href="/wiki/Proxmox_VE:General_disclaimer">Disclaimers</a></li>
+</ul>
+
+	<ul id="footer-icons" class="noprint">
+	<li id="footer-poweredbyico"><a href="https://www.mediawiki.org/" class="cdx-button cdx-button--fake-button cdx-button--size-large cdx-button--fake-button--enabled"><img src="/mediawiki/resources/assets/poweredby_mediawiki.svg" alt="Powered by MediaWiki" width="88" height="31" loading="lazy"></a><a href="https://www.proxmox.com/" class="cdx-button cdx-button--fake-button cdx-button--size-large cdx-button--fake-button--enabled"><img src="/resources/assets/Proxmox-logo-wordmark-black-235x28.png" alt="Proxmox Server Solution GmbH" height="28" width="235" loading="lazy"></a></li>
+	<li id="footer-debianico"><a href="https://www.debian.org/" class="cdx-button cdx-button--fake-button cdx-button--size-large cdx-button--fake-button--enabled"><img src="/mediawiki/resources/assets/debian/poweredby_debian_1x.png" alt="Powered by Debian" srcset="/mediawiki/resources/assets/debian/poweredby_debian_1_5x.png 1.5x, /mediawiki/resources/assets/debian/poweredby_debian_2x.png 2x" width="88" height="31" loading="lazy"></a></li>
+</ul>
+
+</footer>
+
+<script>(RLQ=window.RLQ||[]).push(function(){mw.config.set({"wgBackendResponseTime":56,"wgPageParseReport":{"limitreport":{"cputime":"0.059","walltime":"1.456","ppvisitednodes":{"value":490,"limit":1000000},"postexpandincludesize":{"value":9306,"limit":2097152},"templateargumentsize":{"value":3489,"limit":2097152},"expansiondepth":{"value":3,"limit":100},"expensivefunctioncount":{"value":35,"limit":100},"unstrip-depth":{"value":0,"limit":20},"unstrip-size":{"value":80507,"limit":5000000},"timingprofile":["100.00% 1329.267      1 -total","  0.06%    0.782     21 Template:Note"]},"cachereport":{"timestamp":"20261117164654","ttl":86400,"transientcontent":false}}});});</script>
+<!-- Matomo -->
+<script type="text/javascript">
+  var _paq = _paq || [];
+  _paq.push(["trackPageView"]);
+  _paq.push(["enableLinkTracking"]);
+
+  (function() {
+    var u = (("https:" == document.location.protocol) ? "https" : "http") + "://"+"piwik.proxmox.com/";
+    _paq.push(["setTrackerUrl", u+"piwik.php"]);
+    _paq.push(["setSiteId", "1"]);
+    var d=document, g=d.createElement("script"), s=d.getElementsByTagName("script")[0]; g.type="text/javascript";
+    g.defer=true; g.async=true; g.src=u+"piwik.js"; s.parentNode.insertBefore(g,s);
+  })();
+</script>
+<!-- End Matomo Code -->
+
+<!-- Matomo Image Tracker -->
+<noscript><img src="https://piwik.proxmox.com/piwik.php?idsite=1&rec=1" style="border:0" alt="" /></noscript>
+<!-- End Matomo -->
+</body>
+</html>

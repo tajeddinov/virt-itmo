@@ -1,0 +1,7 @@
+13.7
+Linux debian-lab5 6.12.107+deb13-arm64 #1 SMP Debian 6.12.107-1 (2026-08-29) aarch64 GNU/Linux
+uid=1000(ramil) gid=1000(ramil) groups=1000(ramil),24(cdrom),25(floppy),29(audio),30(dip),44(video),46(plugdev),100(users),101(netdev)
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+enp0s18          UP             10.10.10.10/24 fd7c:db4f:8aa6:cf8b:be24:11ff:fe1c:cb7b/64 fe80::be24:11ff:fe1c:cb7b/64 
+default via 10.10.10.1 dev enp0s18 onlink 
+10.10.10.0/24 dev enp0s18 proto kernel scope link src 10.10.10.10 

@@ -1,0 +1,42 @@
+[1m[32mramil@lima-lxd[0m:[1m[34m~[0m$ lxc exec Apache -- apt-get update -qq
+[1m[32mramil@lima-lxd[0m:[1m[34m~[0m$ lxc exec Apache -- apt-get install -y -qq apache2 > /dev/null
+dpkg-preconfigure: unable to re-open stdin: No such file or directory
+
+No services need to be restarted.
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+[1m[32mramil@lima-lxd[0m:[1m[34m~[0m$ lxc exec Apache -- systemctl is-active apache2
+active
+[1m[32mramil@lima-lxd[0m:[1m[34m~[0m$ lxc exec Apache -- apache2 -v
+Server version: Apache/2.4.58 (Ubuntu)
+Server built:   2026-10-08T19:58:01
+[1m[32mramil@lima-lxd[0m:[1m[34m~[0m$ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

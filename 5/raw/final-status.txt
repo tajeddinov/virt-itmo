@@ -1,0 +1,11 @@
+Name             Type     Status     Total (KiB)      Used (KiB) Available (KiB)        %
+local             dir     active        26598372         5402952        19818960   20.31%
+local-lvm     lvmthin     active        20914176         2486695        18427480   11.89%
+status: running
+status: running
+Chain POSTROUTING (policy ACCEPT 163 packets, 11123 bytes)
+ pkts bytes target     prot opt in     out     source               destination         
+  205 13087 MASQUERADE  all  --  *      vmbr0   10.10.10.0/24        0.0.0.0/0           
+uid=1000(ramil) gid=1000(ramil) groups=1000(ramil),24(cdrom),25(floppy),29(audio),30(dip),44(video),46(plugdev),100(users),101(netdev)
+13.7
+active

@@ -1,0 +1,42 @@
+[1m[32mramil@lima-lxd[0m:[1m[34m~[0m$ for c in Apache NextCloud MC; do lxc config set $c limits.memory=500MiB; done
+[1m[32mramil@lima-lxd[0m:[1m[34m~[0m$ lxc list -c ns4,limits.memory:RAM
++-----------+---------+--------------------+--------+
+|   NAME    |  STATE  |        IPV4        |  RAM   |
++-----------+---------+--------------------+--------+
+| Apache    | RUNNING | 10.42.0.194 (eth0) | 500MiB |
++-----------+---------+--------------------+--------+
+| MC        | RUNNING | 10.42.0.202 (eth0) | 500MiB |
++-----------+---------+--------------------+--------+
+| NextCloud | RUNNING | 10.42.0.78 (eth0)  | 500MiB |
++-----------+---------+--------------------+--------+
+[1m[32mramil@lima-lxd[0m:[1m[34m~[0m$ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

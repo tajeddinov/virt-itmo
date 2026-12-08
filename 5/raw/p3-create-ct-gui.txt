@@ -1,0 +1,65 @@
+node pve-lab5
+Create: LXC Container
+General
+Template
+Disks
+CPU
+Memory
+Network
+DNS
+Confirm
+Key
+Value
+cores
+	
+1
+hostname
+	
+ct-test
+memory
+	
+256
+nameserver
+	
+1.1.1.1
+net0
+	
+name=eth0,bridge=vmbr1,firewall=1,ip=10.10.10.20/24,gw=10.10.10.1
+nodename
+	
+pve-lab5
+ostemplate
+	
+local:vztmpl/alpine-3.24-default_20261105_arm64.tar.xz
+pool
+	
+ 
+rootfs
+	
+local-lvm:2
+ssh-public-keys
+	
+ 
+swap
+	
+512
+unprivileged
+	
+1
+vmid
+	
+200
+Start after created
+Advanced
+Back
+Finish
+locator.waitFor: Timeout 60000ms exceeded.
+Call log:
+[2m  - waiting for getByText('TASK OK', { exact: true }) to be visible[22m
+
+    at /Users/ramil/Projects/itmo/virtualization/5/.local/create-ct.cjs:44:51 {
+  log: [
+    "  - waiting for getByText('TASK OK', { exact: true }) to be visible"
+  ],
+  name: 'TimeoutError'
+}

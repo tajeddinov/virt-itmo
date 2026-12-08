@@ -1,0 +1,45 @@
+[1m[32mramil@lima-lxd[0m:[1m[34m~[0m$ lxc info Big
+Name: Big
+Status: RUNNING
+Type: container
+Architecture: aarch64
+PID: 8650
+Created: 2026/10/23 13:48 MSK
+Last Used: 2026/10/23 13:48 MSK
+
+Resources:
+  Processes: 26
+  Disk usage:
+    root: 0B
+  Disk total:
+    root: 0B
+  CPU usage:
+    CPU usage (in seconds): 3
+  Memory usage:
+    Memory (current): 295.73MiB
+  Network usage:
+    eth0:
+      Type: broadcast
+      State: UP
+      Host interface: vethbf4c95ef
+      MAC address: 00:16:3e:d8:59:4f
+      MTU: 1500
+      Bytes received: 14.53kB
+      Bytes sent: 5.38kB
+      Packets received: 63
+      Packets sent: 45
+      IP addresses:
+        inet:  10.42.0.105/24 (global)
+        inet6: fe80::216:3eff:fed8:594f/64 (link)
+    lo:
+      Type: loopback
+      State: UP
+      MTU: 65536
+      Bytes received: 1.06kB
+      Bytes sent: 1.06kB
+      Packets received: 16
+      Packets sent: 16
+      IP addresses:
+        inet:  127.0.0.1/8 (local)
+        inet6: ::1/128 (local)
+[1m[32mramil@lima-lxd[0m:[1m[34m~[0m$ 

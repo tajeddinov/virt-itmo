@@ -1,0 +1,17 @@
+Generating public/private ed25519 key pair.
+Your identification has been saved in .local/lab_ed25519
+Your public key has been saved in .local/lab_ed25519.pub
+The key fingerprint is:
+SHA256:iKETqaay+XZ1+GMC2P+GAL9pULhjLvAVipaVsb7ulo4 itmo-virtualization-lab5
+The key's randomart image is:
++--[ED25519 256]--+
+|                 |
+|   o             |
+|  o.=            |
+| .o*oo .         |
+|.o*O....S        |
+|=oBo* o .        |
+|=+ +oB +         |
+|oo=+= + =        |
+|oE**   =..       |
++----[SHA256]-----+

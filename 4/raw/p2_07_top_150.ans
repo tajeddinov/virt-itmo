@@ -1,0 +1,27 @@
+[1m[32mramil@lima-lxd[0m:[1m[34m~[0m$ lxc exec Small -- top
+top - 10:50:29 up 2 min,  0 user,  load average: 0.24, 0.26, 0.14
+Tasks:[1m  14 [0mtotal,[1m   1 [0mrunning,[1m  13 [0msleeping,[1m   0 [0mstopped,[1m   0 [0mzombie
+%Cpu(s):[1m  0.4 [0mus,[1m  0.7 [0msy,[1m  0.0 [0mni,[1m 98.8 [0mid,[1m  0.1 [0mwa,[1m  0.0 [0mhi,[1m  0.0 [0msi,[1m  0.0 [0mst 
+MiB Mem :[1m    150.0 [0mtotal,[1m      6.9 [0mfree,[1m     33.4 [0mused,[1m    109.9 [0mbuff/cache     
+MiB Swap:[1m      0.0 [0mtotal,[1m      0.0 [0mfree,[1m      0.0 [0mused.[1m    116.6 [0mavail Mem 
+
+[7m    PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND                      
+[0m      1 root      20   0   21792  12520   8960 S   0.3   8.2   0:00.23 systemd                      
+[1m    657 root      20   0   12196   5364   3252 R   0.3   3.5   0:00.01 top                          
+[0m     54 root      20   0   33892  10584   9508 S   0.0   6.9   0:00.05 systemd-journal              
+    127 root      20   0   24824   6892   4284 S   0.0   4.5   0:00.02 systemd-udevd                
+    187 systemd+  20   0   21432  12560  10452 S   0.0   8.2   0:00.04 systemd-resolve              
+    423 systemd+  20   0   18632   8748   7656 S   0.0   5.7   0:00.02 systemd-network              
+    460 root      20   0    7148   2504   2260 S   0.0   1.6   0:00.00 cron                         
+    461 message+  20   0    9680   4616   3892 S   0.0   3.0   0:00.01 dbus-daemon                  
+    464 polkitd   20   0  384624   9368   6856 S   0.0   6.1   0:00.04 polkitd                      
+    469 root      20   0   17332   7204   6240 S   0.0   4.7   0:00.01 systemd-logind               
+    472 root      20   0  472244  12332  10532 S   0.0   8.0   0:00.01 udisksd                      
+    496 root      20   0    5720   1820   1688 S   0.0   1.2   0:00.00 agetty                       
+    497 root      20   0  110892  21916  12564 S   0.0  14.3   0:00.02 unattended-upgr              
+    505 syslog    20   0  153116   4808   3752 S   0.0   3.1   0:00.01 rsyslogd                     
+
+
+
+
+

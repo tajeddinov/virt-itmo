@@ -1,0 +1,40 @@
+# macOS, editors and temporary Office files
+.DS_Store
+._*
+.idea/
+.vscode/
+~$*
+*.swp
+*.swo
+
+# Local credentials, environments and report build files
+.local/
+.env
+.env.*
+!.env.example
+!.env.sample
+.gost-report/
+*.gost-meta.json
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+node_modules/
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+
+# Virtual machines, installer images and runtime service data
+*.utm/
+*.pvm/
+*.vmwarevm/
+*.iso
+*.qcow2
+*.vdi
+*.vmdk
+*.vhd
+*.vhdx
+*.raw
+*.img
+/3/home/

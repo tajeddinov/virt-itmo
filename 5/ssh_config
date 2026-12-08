@@ -1,0 +1,13 @@
+Host pve-lab5
+    HostName 192.168.64.4
+    User root
+
+Host debian-lab5
+    HostName 10.10.10.10
+    User ramil
+
+Host pve-lab5 debian-lab5
+    IdentityFile /Users/ramil/Projects/itmo/virtualization/5/.local/lab_ed25519
+    IdentitiesOnly yes
+    UserKnownHostsFile /Users/ramil/Projects/itmo/virtualization/5/.local/known_hosts
+    StrictHostKeyChecking yes

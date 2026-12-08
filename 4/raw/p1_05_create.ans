@@ -1,0 +1,42 @@
+[1m[32mramil@lima-lxd[0m:[1m[34m~[0m$ lxc init ubuntu:24.04 Apache
+Creating Apache
+[1m[32mramil@lima-lxd[0m:[1m[34m~[0m$ lxc init ubuntu:24.04 Chrome       
+Creating Chrome
+[1m[32mramil@lima-lxd[0m:[1m[34m~[0m$ lxc init ubuntu:24.04 MC
+Creating MC
+[1m[32mramil@lima-lxd[0m:[1m[34m~[0m$ lxc start Apache MC
+[1m[32mramil@lima-lxd[0m:[1m[34m~[0m$ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

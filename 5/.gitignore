@@ -1,0 +1,4 @@
+.local/
+images/
+*.utm/
+__pycache__/

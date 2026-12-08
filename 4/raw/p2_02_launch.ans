@@ -1,0 +1,42 @@
+[1m[32mramil@lima-lxd[0m:[1m[34m~[0m$ lxc launch ubuntu:24.04 Big
+Launching Big
+[1m[32mramil@lima-lxd[0m:[1m[34m~[0m$ lxc launch ubuntu:24.04 Medium
+Launching Medium
+[1m[32mramil@lima-lxd[0m:[1m[34m~[0m$ lxc launch ubuntu:24.04 Small
+Launching Small
+[1m[32mramil@lima-lxd[0m:[1m[34m~[0m$ lxc list
++--------+---------+--------------------+------+-----------+-----------+
+|  NAME  |  STATE  |        IPV4        | IPV6 |   TYPE    | SNAPSHOTS |
++--------+---------+--------------------+------+-----------+-----------+
+| Big    | RUNNING | 10.42.0.105 (eth0) |      | CONTAINER | 0         |
++--------+---------+--------------------+------+-----------+-----------+
+| Medium | RUNNING | 10.42.0.156 (eth0) |      | CONTAINER | 0         |
++--------+---------+--------------------+------+-----------+-----------+
+| Small  | RUNNING | 10.42.0.138 (eth0) |      | CONTAINER | 0         |
++--------+---------+--------------------+------+-----------+-----------+
+[1m[32mramil@lima-lxd[0m:[1m[34m~[0m$ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

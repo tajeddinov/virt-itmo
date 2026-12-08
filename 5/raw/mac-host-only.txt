@@ -1,0 +1,20 @@
+bridge101: flags=8a63<UP,BROADCAST,SMART,RUNNING,ALLMULTI,SIMPLEX,MULTICAST> mtu 1500
+	options=63<RXCSUM,TXCSUM,TSO4,TSO6>
+	ether 82:a9:97:a1:96:65
+	inet 192.168.160.1 netmask 0xffffff00 broadcast 192.168.160.255
+	inet6 fe80::80a9:97ff:fea1:9665%bridge101 prefixlen 64 scopeid 0x28 
+	inet6 fd7c:db4f:8aa6:cf8b:18f0:4da5:f4f3:fc0b prefixlen 64 autoconf secured 
+	inet 10.10.10.254 netmask 0xffffff00 broadcast 10.10.10.255
+	Configuration:
+		id 0:0:0:0:0:0 priority 0 hellotime 0 fwddelay 0
+		maxage 0 holdcnt 0 proto stp maxaddr 100 timeout 1200
+		root id 0:0:0:0:0:0 priority 0 ifcost 0 port 0
+		ipfilter disabled flags 0x0
+	member: vmenet1 flags=20003<LEARNING,DISCOVER,VIRTIO>
+	        ifmaxaddr 0 port 39 priority 0 path cost 0
+	Address cache:
+		bc:24:11:1c:cb:7b Vlan1 vmenet1 1114 flags=0<>
+		2:5:0:0:0:2 Vlan1 vmenet1 1099 flags=0<>
+	nd6 options=201<PERFORMNUD,DAD>
+	media: autoselect
+	status: active

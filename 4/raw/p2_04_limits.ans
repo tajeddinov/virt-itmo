@@ -1,0 +1,42 @@
+[1m[32mramil@lima-lxd[0m:[1m[34m~[0m$ lxc stop Big
+[1m[32mramil@lima-lxd[0m:[1m[34m~[0m$ lxc config set Big limits.cpu=2
+[1m[32mramil@lima-lxd[0m:[1m[34m~[0m$ lxc config set Big limits.memory=300MiB
+[1m[32mramil@lima-lxd[0m:[1m[34m~[0m$ lxc start Big
+[1m[32mramil@lima-lxd[0m:[1m[34m~[0m$ lxc config show Big | grep limits
+  [1m[31mlimits[0m.cpu: "2"
+  [1m[31mlimits[0m.memory: 300MiB
+[1m[32mramil@lima-lxd[0m:[1m[34m~[0m$ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

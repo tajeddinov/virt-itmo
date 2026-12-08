@@ -1,0 +1,5 @@
+update successful
+system          alpine-3.23-default_20261105_amd64.tar.xz                    amd64
+system          alpine-3.24-default_20261105_amd64.tar.xz                    amd64
+system          alpine-3.24-default_20261105_arm64.tar.xz                    arm64
+system          debian-13-standard_13.6-1_arm64.tar.zst                      arm64

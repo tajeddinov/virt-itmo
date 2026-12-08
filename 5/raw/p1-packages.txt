@@ -1,0 +1,70 @@
+update failed - see /var/log/pveam.log for details
+unable to open file '/var/lib/pve-manager/apl-info/releases.turnkeylinux.org' - No such file or directory
+system          alpine-3.22-default_20250617_amd64.tar.xz                    amd64
+system          alpine-3.23-default_20260116_amd64.tar.xz                    amd64
+system          alpine-3.24-default_20260714_amd64.tar.xz                    amd64
+Ign:1 http://deb.debian.org/debian trixie InRelease
+Ign:2 http://security.debian.org/debian-security trixie-security InRelease
+Ign:3 http://deb.debian.org/debian trixie-updates InRelease
+Get:1 http://deb.debian.org/debian trixie InRelease [140 kB]
+Ign:2 http://security.debian.org/debian-security trixie-security InRelease
+Get:3 http://deb.debian.org/debian trixie-updates InRelease [47.3 kB]
+Get:4 http://deb.debian.org/debian trixie/contrib arm64 Packages [48.4 kB]
+Get:5 http://deb.debian.org/debian trixie/non-free-firmware arm64 Packages [6484 B]
+Get:6 http://deb.debian.org/debian trixie/main arm64 Packages [9614 kB]
+Get:7 http://deb.debian.org/debian trixie-updates/main arm64 Packages [1108 B]
+Get:2 http://security.debian.org/debian-security trixie-security InRelease [43.4 kB]
+Get:8 http://security.debian.org/debian-security trixie-security/contrib arm64 Packages [3152 B]
+Get:9 http://security.debian.org/debian-security trixie-security/main arm64 Packages [306 kB]
+Fetched 10.2 MB in 1min 4s (160 kB/s)
+Reading package lists...
+Reading package lists...
+Building dependency tree...
+Reading state information...
+The following additional packages will be installed:
+  libburn4t64 libisoburn1t64 libisofs6t64 libjte2
+Suggested packages:
+  xorriso-tcltk jigit cdck
+The following NEW packages will be installed:
+  libburn4t64 libisoburn1t64 libisofs6t64 libjte2 xorriso
+0 upgraded, 5 newly installed, 0 to remove and 101 not upgraded.
+Need to get 1086 kB of archives.
+After this operation, 2651 kB of additional disk space will be used.
+Get:1 http://deb.debian.org/debian trixie/main arm64 libburn4t64 arm64 1.5.6-1.1+b1 [152 kB]
+Get:2 http://deb.debian.org/debian trixie/main arm64 libjte2 arm64 1.22-4+b2 [28.0 kB]
+Get:3 http://deb.debian.org/debian trixie/main arm64 libisofs6t64 arm64 1.5.6.pl01-1.1+b1 [204 kB]
+Get:4 http://deb.debian.org/debian trixie/main arm64 libisoburn1t64 arm64 1.5.6-1.2+b1 [379 kB]
+Get:5 http://deb.debian.org/debian trixie/main arm64 xorriso arm64 1.5.6-1.2+b1 [323 kB]
+debconf: unable to initialize frontend: Dialog
+debconf: (TERM is not set, so the dialog frontend is not usable.)
+debconf: falling back to frontend: Readline
+debconf: unable to initialize frontend: Readline
+debconf: (This frontend requires a controlling tty.)
+debconf: falling back to frontend: Teletype
+debconf: unable to initialize frontend: Teletype
+debconf: (This frontend requires a controlling tty.)
+debconf: falling back to frontend: Noninteractive
+Fetched 1086 kB in 2s (607 kB/s)
+Selecting previously unselected package libburn4t64:arm64.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 51034 files and directories currently installed.)
+Preparing to unpack .../libburn4t64_1.5.6-1.1+b1_arm64.deb ...
+Unpacking libburn4t64:arm64 (1.5.6-1.1+b1) ...
+Selecting previously unselected package libjte2:arm64.
+Preparing to unpack .../libjte2_1.22-4+b2_arm64.deb ...
+Unpacking libjte2:arm64 (1.22-4+b2) ...
+Selecting previously unselected package libisofs6t64:arm64.
+Preparing to unpack .../libisofs6t64_1.5.6.pl01-1.1+b1_arm64.deb ...
+Unpacking libisofs6t64:arm64 (1.5.6.pl01-1.1+b1) ...
+Selecting previously unselected package libisoburn1t64:arm64.
+Preparing to unpack .../libisoburn1t64_1.5.6-1.2+b1_arm64.deb ...
+Unpacking libisoburn1t64:arm64 (1.5.6-1.2+b1) ...
+Selecting previously unselected package xorriso.
+Preparing to unpack .../xorriso_1.5.6-1.2+b1_arm64.deb ...
+Unpacking xorriso (1.5.6-1.2+b1) ...
+Setting up libjte2:arm64 (1.22-4+b2) ...
+Setting up libisofs6t64:arm64 (1.5.6.pl01-1.1+b1) ...
+Setting up libburn4t64:arm64 (1.5.6-1.1+b1) ...
+Setting up libisoburn1t64:arm64 (1.5.6-1.2+b1) ...
+Setting up xorriso (1.5.6-1.2+b1) ...
+Processing triggers for man-db (2.13.1-1) ...
+Processing triggers for libc-bin (2.41-12+deb13u3) ...

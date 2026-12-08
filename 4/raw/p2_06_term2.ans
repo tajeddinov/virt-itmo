@@ -1,0 +1,14 @@
+[1m[32mramil@lima-lxd[0m:[1m[34m~[0m$ lxc config set Medium limits.memory=200MiB
+[1m[32mramil@lima-lxd[0m:[1m[34m~[0m$ lxc config get Medium limits.memory
+200MiB
+[1m[32mramil@lima-lxd[0m:[1m[34m~[0m$ 
+
+
+
+
+
+
+
+
+
+

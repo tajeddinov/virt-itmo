@@ -1,0 +1,27 @@
+ Static hostname: pve-lab5
+       Icon name: computer-vm
+         Chassis: vm 🖴
+      Machine ID: 8cf24d82e7b548529b6b5da5cdf507f1
+         Boot ID: 5346627f952446868e6bcea0ef7aee9e
+    Product UUID: a77791d1-743f-ec4a-988f-e71634b51304
+  Virtualization: apple
+Operating System: Debian GNU/Linux 13 (trixie)
+          Kernel: Linux 7.0.14-6-pve
+    Architecture: arm64
+ Hardware Vendor: Apple Inc.
+  Hardware Model: Apple Virtualization Generic Platform
+ Hardware Serial: Virtualization-d19177a7-3f74-4aec-988f-e71634b51304
+Firmware Version: 2103.100.6.0.0
+   Firmware Date: Sat 2026-02-21
+    Firmware Age: 8month 3w 5d
+pve-manager/9.2.9/aa93fdab516e230b (running kernel: 7.0.14-6-pve)
+crw-rw---- 1 root kvm 10, 232 Nov 17 18:13 /dev/kvm
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+nic0             UP             
+nic1             DOWN           
+vmbr0            UP             192.168.64.4/24 fe80::5:ff:fe00:1/64 
+default via 192.168.64.1 dev vmbr0 proto kernel onlink 
+192.168.64.0/24 dev vmbr0 proto kernel scope link src 192.168.64.4 
+Name             Type     Status     Total (KiB)      Used (KiB) Available (KiB)        %
+local             dir     active        26598372         3810576        21411336   14.33%
+local-lvm     lvmthin     active        20914176               0        20914176    0.00%

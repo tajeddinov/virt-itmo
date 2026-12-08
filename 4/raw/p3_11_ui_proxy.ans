@@ -1,0 +1,42 @@
+[1m[32mramil@lima-lxd[0m:[1m[34m~[0m$ sudo apt-get install -y -qq nginx > /dev/null
+Scanning processes...
+Scanning linux images...
+[1m[32mramil@lima-lxd[0m:[1m[34m~[0m$ sudo cp lxd-ui.crt lxd-ui.key /etc/nginx/
+[1m[32mramil@lima-lxd[0m:[1m[34m~[0m$ sudo cp /Users/ramil/Projects/itmo/virtualization/4/lxd-ui/lxd-ui.conf /etc/nginx/conf.d/
+[1m[32mramil@lima-lxd[0m:[1m[34m~[0m$ sudo nginx -t && sudo systemctl reload nginx
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+[1m[32mramil@lima-lxd[0m:[1m[34m~[0m$ curl -s localhost:8444/1.0 | grep -o "\"auth\":\"[a-z]*\""
+[1m[31m"auth":"trusted"[0m
+[1m[32mramil@lima-lxd[0m:[1m[34m~[0m$
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

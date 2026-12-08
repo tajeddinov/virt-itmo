@@ -1,0 +1,402 @@
+UEFI firmware (version 4.2025.05-3 built at 20:56:07 on Aug  3 2026)
+[2J[01;01H[=3h[2J[01;01H[2J[01;01H[8;056;240t0[2J[01;01HBdsDxe: loading Boot0002 "UEFI QEMU QEMU CD-ROM " from PciRoot(0x0)/Pci(0x5,0x0)/Scsi(0x0,0x1)
+BdsDxe: starting Boot0002 "UEFI QEMU QEMU CD-ROM " from PciRoot(0x0)/Pci(0x5,0x0)/Scsi(0x0,0x1)
+[0m[30m[40m[2J[01;01H[0m[37m[40m[02;:5HGNU GRUB  version 2.12-9+deb13u2
+
+[04;02H/--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\[05;02H|[05;G9H|[06;02H|[06;G9H|[07;02H|[07;G9H|[08;02H|[08;G9H|[09;02H|[09;G9H|[10;02H|[10;G9H|[11;02H|[11;G9H|[12;02H|[12;G9H|[13;02H|[13;G9H|[14;02H|[14;G9H|[15;02H|[15;G9H|[16;02H|[16;G9H|[17;02H|[17;G9H|[18;02H|[18;G9H|[19;02H|[19;G9H|[20;02H|[20;G9H|[21;02H|[21;G9H|[22;02H|[22;G9H|[23;02H|[23;G9H|[24;02H|[24;G9H|[25;02H|[25;G9H|[26;02H|[26;G9H|[27;02H|[27;G9H|[28;02H|[28;G9H|[29;02H|[29;G9H|[30;02H|[30;G9H|[31;02H|[31;G9H|[32;02H|[32;G9H|[33;02H|[33;G9H|[34;02H|[34;G9H|[35;02H|[35;G9H|[36;02H|[36;G9H|[37;02H|[37;G9H|[38;02H|[38;G9H|[39;02H|[39;G9H|[40;02H|[40;G9H|[41;02H|[41;G9H|[42;02H|[42;G9H|[43;02H|[43;G9H|[44;02H|[44;G9H|[45;02H|[45;G9H|[46;02H|[46;G9H|[47;02H|[47;G9H|[48;02H|[48;G9H|[49;02H|[49;G9H|[50;02H\--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------/[51;02H[52;02H     Use the ^ and v keys to select which entry is highlighted.                                                                                                                                                                          
+      Press enter to boot the selected OS, `e' to edit the commands before booting or `c' for a command-line.                                                                                                                             [05;H0H [0m[30m[47m[05;03H*Debian 13 ARM64 lab installation                                                                                                                                                                                                           [0m[37m[40m[05;G8H[06;03H                                                                                                                                                                                                                                            [06;G8H[07;03H                                                                                                                                                                                                                                            [07;G8H[08;03H                                                                                                                                                                                                                                            [08;G8H[09;03H                                                                                                                                                                                                                                            [09;G8H[10;03H                                                                                                                                                                                                                                            [10;G8H[11;03H                                                                                                                                                                                                                                            [11;G8H[12;03H                                                                                                                                                                                                                                            [12;G8H[13;03H                                                                                                                                                                                                                                            [13;G8H[14;03H                                                                                                                                                                                                                                            [14;G8H[15;03H                                                                                                                                                                                                                                            [15;G8H[16;03H                                                                                                                                                                                                                                            [16;G8H[17;03H                                                                                                                                                                                                                                            [17;G8H[18;03H                                                                                                                                                                                                                                            [18;G8H[19;03H                                                                                                                                                                                                                                            [19;G8H[20;03H                                                                                                                                                                                                                                            [20;G8H[21;03H                                                                                                                                                                                                                                            [21;G8H[22;03H                                                                                                                                                                                                                                            [22;G8H[23;03H                                                                                                                                                                                                                                            [23;G8H[24;03H                                                                                                                                                                                                                                            [24;G8H[25;03H                                                                                                                                                                                                                                            [25;G8H[26;03H                                                                                                                                                                                                                                            [26;G8H[27;03H                                                                                                                                                                                                                                            [27;G8H[28;03H                                                                                                                                                                                                                                            [28;G8H[29;03H                                                                                                                                                                                                                                            [29;G8H[30;03H                                                                                                                                                                                                                                            [30;G8H[31;03H                                                                                                                                                                                                                                            [31;G8H[32;03H                                                                                                                                                                                                                                            [32;G8H[33;03H                                                                                                                                                                                                                                            [33;G8H[34;03H                                                                                                                                                                                                                                            [34;G8H[35;03H                                                                                                                                                                                                                                            [35;G8H[36;03H                                                                                                                                                                                                                                            [36;G8H[37;03H                                                                                                                                                                                                                                            [37;G8H[38;03H                                                                                                                                                                                                                                            [38;G8H[39;03H                                                                                                                                                                                                                                            [39;G8H[40;03H                                                                                                                                                                                                                                            [40;G8H[41;03H                                                                                                                                                                                                                                            [41;G8H[42;03H                                                                                                                                                                                                                                            [42;G8H[43;03H                                                                                                                                                                                                                                            [43;G8H[44;03H                                                                                                                                                                                                                                            [44;G8H[45;03H                                                                                                                                                                                                                                            [45;G8H[46;03H                                                                                                                                                                                                                                            [46;G8H[47;03H                                                                                                                                                                                                                                            [47;G8H[48;03H                                                                                                                                                                                                                                            [48;G8H[49;03H                                                                                                                                                                                                                                            [49;G8H[49;H0H [05;G8H[54;01H   The highlighted entry will be executed automatically in 3s.                                                                                                                                                                                 [05;G8H[54;01H   The highlighted entry will be executed automatically in 2s.                                                                                                                                                                                 [05;G8H[54;01H   The highlighted entry will be executed automatically in 1s.                                                                                                                                                                                 [05;G8H[54;01H   The highlighted entry will be executed automatically in 0s.                                                                                                                                                                                 [05;G8H[0m[30m[40m[2J[01;01H[0m[37m[40m[0m[30m[40m[2J[01;01H[0m[37m[40m  Booting `Debian 13 ARM64 lab installation'
+
+EFI stub: Booting Linux Kernel...
+EFI stub: Loaded initrd from LINUX_EFI_INITRD_MEDIA_GUID device path
+EFI stub: Generating empty DTB
+EFI stub: Exiting boot services...
+[    0.000000] Booting Linux on physical CPU 0x0000000000 [0x610f0000]
+[    0.000000] Linux version 6.12.107+deb13-arm64 (debian-kernel@lists.debian.org) (aarch64-linux-gnu-gcc-14 (Debian 14.2.0-19) 14.2.0, GNU ld (GNU Binutils for Debian) 2.44) #1 SMP Debian 6.12.107-1 (2026-08-29)
+[    0.000000] KASLR enabled
+[    0.000000] earlycon: pl11 at MMIO32 0x0000000009000000 (options '')
+[    0.000000] printk: legacy bootconsole [pl11] enabled
+[    0.000000] printk: debug: ignoring loglevel setting.
+[    0.000000] efi: EFI v2.7 by Proxmox distribution of EDK II
+[    0.000000] efi: SMBIOS 3.0=0xbfd90000 MEMATTR=0xbe691018 ACPI 2.0=0xbe9ae018 MOKvar=0xbe670000 INITRD=0xbe696918 RNG=0xbe9ae998 MEMRESERVE=0xbe696818 
+[    0.000000] random: crng init done
+[    0.000000] secureboot: Secure boot disabled
+[    0.000000] ACPI: Early table checksum verification disabled
+[    0.000000] ACPI: RSDP 0x00000000BE9AE018 000024 (v02 BOCHS )
+[    0.000000] ACPI: XSDT 0x00000000BE9AEF18 000064 (v01 BOCHS  BXPC     00000001      01000013)
+[    0.000000] ACPI: FACP 0x00000000BE9AEB18 000114 (v06 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.000000] ACPI: DSDT 0x00000000BE90B018 00153F (v02 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.000000] ACPI: APIC 0x00000000BE9AEC98 0000B8 (v04 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.000000] ACPI: PPTT 0x00000000BE9AED98 000060 (v02 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.000000] ACPI: GTDT 0x00000000BE9AE098 000068 (v03 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.000000] ACPI: MCFG 0x00000000BE9AEA98 00003C (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.000000] ACPI: SPCR 0x00000000BE9AEE98 000050 (v02 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.000000] ACPI: DBG2 0x00000000BE9AE818 000057 (v00 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.000000] ACPI: IORT 0x00000000BE9AE898 000080 (v05 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.000000] ACPI: SPCR: console: pl011,mmio32,0x9000000,9600
+[    0.000000] ACPI: Use ACPI SPCR as default console: Yes
+[    0.000000] NUMA: Faking a node at [mem 0x0000000040000000-0x00000000bfffffff]
+[    0.000000] NODE_DATA(0) allocated [mem 0xbf8278c0-0xbf82afff]
+[    0.000000] Zone ranges:
+[    0.000000]   DMA      [mem 0x0000000040000000-0x00000000bfffffff]
+[    0.000000]   DMA32    empty
+[    0.000000]   Normal   empty
+[    0.000000]   Device   empty
+[    0.000000] Movable zone start for each node
+[    0.000000] Early memory node ranges
+[    0.000000]   node   0: [mem 0x0000000040000000-0x00000000be66ffff]
+[    0.000000]   node   0: [mem 0x00000000be670000-0x00000000be67ffff]
+[    0.000000]   node   0: [mem 0x00000000be680000-0x00000000beabffff]
+[    0.000000]   node   0: [mem 0x00000000beac0000-0x00000000beafffff]
+[    0.000000]   node   0: [mem 0x00000000beb00000-0x00000000bebeffff]
+[    0.000000]   node   0: [mem 0x00000000bebf0000-0x00000000bec2ffff]
+[    0.000000]   node   0: [mem 0x00000000bec30000-0x00000000bec6ffff]
+[    0.000000]   node   0: [mem 0x00000000bec70000-0x00000000bee9ffff]
+[    0.000000]   node   0: [mem 0x00000000beea0000-0x00000000beebffff]
+[    0.000000]   node   0: [mem 0x00000000beec0000-0x00000000bef9ffff]
+[    0.000000]   node   0: [mem 0x00000000befa0000-0x00000000bfbfffff]
+[    0.000000]   node   0: [mem 0x00000000bfc00000-0x00000000bffdffff]
+[    0.000000]   node   0: [mem 0x00000000bffe0000-0x00000000bfffffff]
+[    0.000000] Initmem setup node 0 [mem 0x0000000040000000-0x00000000bfffffff]
+[    0.000000] cma: Reserved 64 MiB at 0x00000000b8600000 on node -1
+[    0.000000] psci: probing for conduit method from ACPI.
+[    0.000000] psci: PSCIv1.3 detected in firmware.
+[    0.000000] psci: Using standard PSCI v0.2 function IDs
+[    0.000000] psci: Trusted OS migration not required
+[    0.000000] psci: SMC Calling Convention v1.1
+[    0.000000] smccc: KVM: hypervisor services detected (0x00000000 0x00000000 0x00000000 0x00000003)
+[    0.000000] percpu: Embedded 34 pages/cpu s101528 r8192 d29544 u139264
+[    0.000000] pcpu-alloc: s101528 r8192 d29544 u139264 alloc=34*4096
+[    0.000000] pcpu-alloc: [0] 0 
+[    0.000000] Detected PIPT I-cache on CPU0
+[    0.000000] CPU features: detected: Address authentication (IMP DEF algorithm)
+[    0.000000] CPU features: detected: GIC system register CPU interface
+[    0.000000] CPU features: detected: Spectre-v4
+[    0.000000] CPU features: detected: Spectre-BHB
+[    0.000000] alternatives: applying boot alternatives
+[    0.000000] Kernel command line: BOOT_IMAGE=/install.a64/vmlinuz auto=true priority=critical preseed/file=/cdrom/preseed.cfg console=ttyAMA0,115200n8 earlycon=pl011,mmio32,0x9000000 ignore_loglevel --- console=ttyAMA0,115200n8
+[    0.000000] Unknown kernel command line parameters "--- auto=true priority=critical preseed/file=/cdrom/preseed.cfg", will be passed to user space.
+[    0.000000] Dentry cache hash table entries: 262144 (order: 9, 2097152 bytes, linear)
+[    0.000000] Inode-cache hash table entries: 131072 (order: 8, 1048576 bytes, linear)
+[    0.000000] Fallback order for Node 0: 0 
+[    0.000000] Built 1 zonelists, mobility grouping on.  Total pages: 524288
+[    0.000000] Policy zone: DMA
+[    0.000000] mem auto-init: stack:all(zero), heap alloc:on, heap free:off
+[    0.000000] software IO TLB: SWIOTLB bounce buffer size adjusted to 2MB
+[    0.000000] software IO TLB: area num 1.
+[    0.000000] software IO TLB: mapped [mem 0x00000000bf2de000-0x00000000bf4de000] (2MB)
+[    0.000000] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=1, Nodes=1
+[    0.000000] ftrace: allocating 50614 entries in 200 pages
+[    0.000000] ftrace: allocated 200 pages with 3 groups
+[    0.000000] rcu: Hierarchical RCU implementation.
+[    0.000000] rcu: 	RCU restricting CPUs from NR_CPUS=512 to nr_cpu_ids=1.
+[    0.000000] 	Rude variant of Tasks RCU enabled.
+[    0.000000] 	Tracing variant of Tasks RCU enabled.
+[    0.000000] rcu: RCU calculated value of scheduler-enlistment delay is 25 jiffies.
+[    0.000000] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=1
+[    0.000000] RCU Tasks Rude: Setting shift to 0 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=1.
+[    0.000000] RCU Tasks Trace: Setting shift to 0 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=1.
+[    0.000000] NR_IRQS: 64, nr_irqs: 64, preallocated irqs: 0
+[    0.000000] GICv3: 256 SPIs implemented
+[    0.000000] GICv3: 0 Extended SPIs implemented
+[    0.000000] Root IRQ handler: gic_handle_irq
+[    0.000000] GICv3: GICv3 features: 16 PPIs, DirectLPI
+[    0.000000] GICv3: GICD_CTRL.DS=1, SCR_EL3.FIQ=0
+[    0.000000] GICv3: CPU0: found redistributor 0 region 0:0x00000000080a0000
+[    0.000000] ITS [mem 0x08080000-0x0809ffff]
+[    0.000000] ITS@0x0000000008080000: allocated 8192 Devices @401c0000 (indirect, esz 8, psz 64K, shr 1)
+[    0.000000] ITS@0x0000000008080000: allocated 8192 Interrupt Collections @401d0000 (flat, esz 8, psz 64K, shr 1)
+[    0.000000] GICv3: using LPI property table @0x00000000401e0000
+[    0.000000] GICv3: CPU0: using allocated LPI pending table @0x00000000401f0000
+[    0.000000] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[    0.000000] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
+[    0.000000] arch_timer: cp15 timer(s) running at 24.00MHz (virt).
+[    0.000000] clocksource: arch_sys_counter: mask: 0xffffffffffffff max_cycles: 0x588fe9dc0, max_idle_ns: 440795202592 ns
+[    0.000001] sched_clock: 56 bits at 24MHz, resolution 41ns, wraps every 4398046511097ns
+[    0.029476] arm-pv: using stolen time PV
+[    0.046246] Console: colour dummy device 80x25
+[    0.062503] ACPI: Core revision 20240827
+[    0.075709] Calibrating delay loop (skipped), value calculated using timer frequency.. 48.00 BogoMIPS (lpj=96000)
+[    0.115045] pid_max: default: 32768 minimum: 301
+[    0.140245] LSM: initializing lsm=lockdown,capability,landlock,yama,apparmor,tomoyo,bpf,ipe,ima,evm
+[    0.185463] landlock: Up and running.
+[    0.201717] Yama: disabled by default; enable with sysctl kernel.yama.*
+[    0.254975] AppArmor: AppArmor initialized
+[    0.275763] TOMOYO Linux initialized
+[    0.320793] LSM support for eBPF active
+[    0.338714] Mount-cache hash table entries: 4096 (order: 3, 32768 bytes, linear)
+[    0.363320] Mountpoint-cache hash table entries: 4096 (order: 3, 32768 bytes, linear)
+[    0.393999] rcu: Hierarchical SRCU implementation.
+[    0.413465] rcu: 	Max phase no-delay instances is 1000.
+[    0.435865] fsl-mc MSI: ITS@0x8080000 domain created
+[    0.457767] Remapping and enabling EFI services.
+[    0.474236] smp: Bringing up secondary CPUs ...
+[    0.491235] smp: Brought up 1 node, 1 CPU
+[    0.505703] SMP: Total of 1 processors activated.
+[    0.523811] CPU: All CPU(s) started at EL1
+[    0.540432] CPU features: detected: Branch Target Identification
+[    0.567643] CPU features: detected: ARMv8.4 Translation Table Level
+[    0.593829] CPU features: detected: Data cache clean to the PoU not required for I/D coherence
+[    0.635879] CPU features: detected: Common not Private translations
+[    0.657624] CPU features: detected: CRC32 instructions
+[    0.677830] CPU features: detected: Data cache clean to Point of Deep Persistence
+[    0.706337] CPU features: detected: Data cache clean to Point of Persistence
+[    0.732452] CPU features: detected: Data independent timing control (DIT)
+[    0.758357] CPU features: detected: E0PD
+[    0.774861] CPU features: detected: Enhanced Privileged Access Never
+[    0.804514] CPU features: detected: Generic authentication (IMP DEF algorithm)
+[    0.830485] CPU features: detected: RCpc load-acquire (LDAPR)
+[    0.849904] CPU features: detected: LSE atomic instructions
+[    0.868272] CPU features: detected: Privileged Access Never
+[    0.890280] CPU features: detected: RAS Extension Support
+[    0.908895] CPU features: detected: Speculation barrier (SB)
+[    0.928818] CPU features: detected: TLB range maintenance instructions
+[    0.952092] alternatives: applying system-wide alternatives
+[    1.013572] node 0 deferred pages initialised in 32ms
+[    1.029424] Memory: 1915236K/2097152K available (15680K kernel code, 3816K rwdata, 13980K rodata, 3136K init, 938K bss, 112912K reserved, 65536K cma-reserved)
+[    1.093303] devtmpfs: initialized
+[    1.106694] setend instruction emulation is not supported on this system
+[    1.127992] futex hash table entries: 256 (order: 2, 16384 bytes, linear)
+[    1.151884] 2G module region forced by RANDOMIZE_MODULE_REGION_FULL
+[    1.178241] 0 pages in range for non-PLT usage
+[    1.178243] 514832 pages in range for PLT usage
+[    1.193978] pinctrl core: initialized pinctrl subsystem
+[    1.227859] SMBIOS 3.0.0 present.
+[    1.239443] DMI: QEMU KVM Virtual Machine, BIOS 4.2025.05-3 08/03/2026
+[    1.261249] DMI: Memory slots populated: 1/1
+[    1.277561] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    1.296896] DMA: preallocated 256 KiB GFP_KERNEL pool for atomic allocations
+[    1.320239] DMA: preallocated 256 KiB GFP_KERNEL|GFP_DMA pool for atomic allocations
+[    1.348766] DMA: preallocated 256 KiB GFP_KERNEL|GFP_DMA32 pool for atomic allocations
+[    1.375230] audit: initializing netlink subsys (disabled)
+[    1.398008] thermal_sys: Registered thermal governor 'fair_share'
+[    1.398012] thermal_sys: Registered thermal governor 'bang_bang'
+[    1.422475] audit: type=2000 audit(0.316:1): state=initialized audit_enabled=0 res=1
+[    1.474200] thermal_sys: Registered thermal governor 'step_wise'
+[    1.474204] thermal_sys: Registered thermal governor 'user_space'
+[    1.494421] thermal_sys: Registered thermal governor 'power_allocator'
+[    1.513840] cpuidle: using governor ladder
+[    1.552431] cpuidle: using governor menu
+[    1.565390] hw-breakpoint: found 6 breakpoint and 4 watchpoint registers.
+[    1.587332] ASID allocator initialised with 256 entries
+[    1.601874] acpiphp: ACPI Hot Plug PCI Controller Driver version: 0.5
+[    1.621759] Serial: AMBA PL011 UART driver
+[    1.637758] HugeTLB: registered 1.00 GiB page size, pre-allocated 0 pages
+[    1.663822] HugeTLB: 0 KiB vmemmap can be freed for a 1.00 GiB page
+[    1.683518] HugeTLB: registered 32.0 MiB page size, pre-allocated 0 pages
+[    1.702768] HugeTLB: 0 KiB vmemmap can be freed for a 32.0 MiB page
+[    1.721375] HugeTLB: registered 2.00 MiB page size, pre-allocated 0 pages
+[    1.745351] HugeTLB: 0 KiB vmemmap can be freed for a 2.00 MiB page
+[    1.764889] HugeTLB: registered 64.0 KiB page size, pre-allocated 0 pages
+[    1.782933] HugeTLB: 0 KiB vmemmap can be freed for a 64.0 KiB page
+[    1.809053] ACPI: Added _OSI(Module Device)
+[    1.822810] ACPI: Added _OSI(Processor Device)
+[    1.836500] ACPI: Added _OSI(Processor Aggregator Device)
+[    1.854379] ACPI: 1 ACPI AML tables successfully acquired and loaded
+[    1.876444] ACPI: Interpreter enabled
+[    1.887479] ACPI: Using GIC for interrupt routing
+[    1.899693] ACPI: MCFG table detected, 1 entries
+[    1.917457] ACPI: CPU0 has been hot-added
+[    1.934084] ARMH0011:00: ttyAMA0 at MMIO 0x9000000 (irq = 12, base_baud = 0) is a SBSA
+[    1.968687] printk: legacy console [ttyAMA0] enabled
+[    1.968687] printk: legacy console [ttyAMA0] enabled
+[    1.998501] printk: legacy bootconsole [pl11] disabled
+[    1.998501] printk: legacy bootconsole [pl11] disabled
+[    2.028889] ACPI: PCI: Interrupt link L000 configured for IRQ 35
+[    2.040874] ACPI: PCI: Interrupt link L001 configured for IRQ 36
+[    2.055546] ACPI: PCI: Interrupt link L002 configured for IRQ 37
+[    2.067349] ACPI: PCI: Interrupt link L003 configured for IRQ 38
+[    2.082790] ACPI: PCI Root Bridge [PCI0] (domain 0000 [bus 00-ff])
+[    2.098630] acpi PNP0A08:00: _OSC: OS supports [ExtendedConfig ASPM ClockPM Segments MSI HPX-Type3]
+[    2.122545] acpi PNP0A08:00: _OSC: platform does not support [LTR]
+[    2.138961] acpi PNP0A08:00: _OSC: OS now controls [PCIeHotplug SHPCHotplug PME AER PCIeCapability]
+[    2.161016] acpi PNP0A08:00: ECAM area [mem 0x4010000000-0x401fffffff] reserved by PNP0C02:00
+[    2.178878] acpi PNP0A08:00: ECAM at [mem 0x4010000000-0x401fffffff] for [bus 00-ff]
+[    2.195657] ACPI: Remapped I/O 0x000000003eff0000 to [io  0x0000-0xffff window]
+[    2.209982] PCI host bridge to bus 0000:00
+[    2.221158] pci_bus 0000:00: root bus resource [mem 0x10000000-0x3efeffff window]
+[    2.241862] pci_bus 0000:00: root bus resource [io  0x0000-0xffff window]
+[    2.262132] pci_bus 0000:00: root bus resource [mem 0x8000000000-0xffffffffff window]
+[    2.280704] pci_bus 0000:00: root bus resource [bus 00-ff]
+[    2.294102] pci 0000:00:00.0: [1b36:0008] type 00 class 0x060000 conventional PCI endpoint
+[    2.315370] pci 0000:00:01.0: [8086:24cd] type 00 class 0x0c0320 conventional PCI endpoint
+[    2.342399] pci 0000:00:01.0: BAR 0 [mem 0x10444000-0x10444fff]
+[    2.367562] pci 0000:00:03.0: [1af4:1002] type 00 class 0x00ff00 conventional PCI endpoint
+[    2.382683] pci 0000:00:03.0: BAR 0 [io  0x00c0-0x00ff]
+[    2.392275] pci 0000:00:03.0: BAR 1 [mem 0x10443000-0x10443fff]
+[    2.402726] pci 0000:00:03.0: BAR 4 [mem 0x8000000000-0x8000003fff 64bit pref]
+[    2.425521] pci 0000:00:05.0: [1af4:1004] type 00 class 0x010000 conventional PCI endpoint
+[    2.441918] pci 0000:00:05.0: BAR 0 [io  0x0080-0x00bf]
+[    2.455869] pci 0000:00:05.0: BAR 1 [mem 0x10442000-0x10442fff]
+[    2.472621] pci 0000:00:05.0: BAR 4 [mem 0x8000004000-0x8000007fff 64bit pref]
+[    2.497279] pci 0000:00:08.0: [1af4:1003] type 00 class 0x078000 conventional PCI endpoint
+[    2.516431] pci 0000:00:08.0: BAR 0 [io  0x0040-0x007f]
+[    2.531296] pci 0000:00:08.0: BAR 1 [mem 0x10441000-0x10441fff]
+[    2.550747] pci 0000:00:08.0: BAR 4 [mem 0x8000008000-0x800000bfff 64bit pref]
+[    2.570400] pci 0000:00:12.0: [1af4:1000] type 00 class 0x020000 conventional PCI endpoint
+[    2.588518] pci 0000:00:12.0: BAR 0 [io  0x0000-0x003f]
+[    2.601284] pci 0000:00:12.0: BAR 1 [mem 0x10440000-0x10440fff]
+[    2.619914] pci 0000:00:12.0: BAR 4 [mem 0x800000c000-0x800000ffff 64bit pref]
+[    2.642589] pci 0000:00:12.0: ROM [mem 0xfffc0000-0xffffffff pref]
+[    2.678299] pci 0000:00:1e.0: [1b36:0001] type 01 class 0x060400 conventional PCI bridge
+[    2.711762] pci 0000:00:1e.0: BAR 0 [mem 0x8000011000-0x80000110ff 64bit]
+[    2.734564] pci 0000:00:1e.0: PCI bridge to [bus 01]
+[    2.746940] pci 0000:00:1e.0:   bridge window [mem 0x10200000-0x103fffff]
+[    2.761851] pci 0000:00:1f.0: [1b36:0001] type 01 class 0x060400 conventional PCI bridge
+[    2.784592] pci 0000:00:1f.0: BAR 0 [mem 0x8000010000-0x80000100ff 64bit]
+[    2.796467] pci 0000:00:1f.0: PCI bridge to [bus 02]
+[    2.806845] pci 0000:00:1f.0:   bridge window [mem 0x10000000-0x101fffff]
+[    2.829593] pci_bus 0000:01: extended config space not accessible
+[    2.842929] pci_bus 0000:02: extended config space not accessible
+[    2.859786] pci 0000:00:12.0: ROM [mem 0x10000000-0x1003ffff pref]: assigned
+[    2.873279] pci 0000:00:03.0: BAR 4 [mem 0x8000000000-0x8000003fff 64bit pref]: assigned
+[    2.889619] pci 0000:00:05.0: BAR 4 [mem 0x8000004000-0x8000007fff 64bit pref]: assigned
+[    2.907164] pci 0000:00:08.0: BAR 4 [mem 0x8000008000-0x800000bfff 64bit pref]: assigned
+[    2.930664] pci 0000:00:12.0: BAR 4 [mem 0x800000c000-0x800000ffff 64bit pref]: assigned
+[    2.952811] pci 0000:00:01.0: BAR 0 [mem 0x10040000-0x10040fff]: assigned
+[    2.971770] pci 0000:00:03.0: BAR 1 [mem 0x10041000-0x10041fff]: assigned
+[    2.991256] pci 0000:00:05.0: BAR 1 [mem 0x10042000-0x10042fff]: assigned
+[    3.008156] pci 0000:00:08.0: BAR 1 [mem 0x10043000-0x10043fff]: assigned
+[    3.024387] pci 0000:00:12.0: BAR 1 [mem 0x10044000-0x10044fff]: assigned
+[    3.040557] pci 0000:00:1e.0: BAR 0 [mem 0x8000010000-0x80000100ff 64bit]: assigned
+[    3.057867] pci 0000:00:1f.0: BAR 0 [mem 0x8000010100-0x80000101ff 64bit]: assigned
+[    3.078802] pci 0000:00:03.0: BAR 0 [io  0x1000-0x103f]: assigned
+[    3.095501] pci 0000:00:05.0: BAR 0 [io  0x1040-0x107f]: assigned
+[    3.113408] pci 0000:00:08.0: BAR 0 [io  0x1080-0x10bf]: assigned
+[    3.131904] pci 0000:00:12.0: BAR 0 [io  0x10c0-0x10ff]: assigned
+[    3.146669] pci 0000:00:1e.0: PCI bridge to [bus 01]
+[    3.162501] pci 0000:00:1f.0: PCI bridge to [bus 02]
+[    3.178740] pci_bus 0000:00: resource 4 [mem 0x10000000-0x3efeffff window]
+[    3.198757] pci_bus 0000:00: resource 5 [io  0x0000-0xffff window]
+[    3.214960] pci_bus 0000:00: resource 6 [mem 0x8000000000-0xffffffffff window]
+[    3.249427] iommu: Default domain type: Translated
+[    3.258402] iommu: DMA domain TLB invalidation policy: strict mode
+[    3.271650] pps_core: LinuxPPS API ver. 1 registered
+[    3.282673] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[    3.299802] PTP clock support registered
+[    3.307266] EDAC MC: Ver: 3.0.0
+[    3.316603] scmi_core: SCMI protocol bus registered
+[    3.329751] efivars: Registered efivars operations
+[    3.341405] NetLabel: Initializing
+[    3.356129] NetLabel:  domain hash size = 128
+[    3.365462] NetLabel:  protocols = UNLABELED CIPSOv4 CALIPSO
+[    3.377695] NetLabel:  unlabeled traffic allowed by default
+[    3.391875] vgaarb: loaded
+[    3.400460] clocksource: Switched to clocksource arch_sys_counter
+[    3.421593] VFS: Disk quotas dquot_6.6.0
+[    3.432219] VFS: Dquot-cache hash table entries: 512 (order 0, 4096 bytes)
+[    3.450962] AppArmor: AppArmor Filesystem Enabled
+[    3.473135] pnp: PnP ACPI init
+[    3.485867] system 00:00: [mem 0x4010000000-0x401fffffff window] could not be reserved
+[    3.510905] pnp: PnP ACPI: found 1 devices
+[    3.540422] NET: Registered PF_INET protocol family
+[    3.551631] IP idents hash table entries: 32768 (order: 6, 262144 bytes, linear)
+[    3.599844] tcp_listen_portaddr_hash hash table entries: 1024 (order: 2, 16384 bytes, linear)
+[    3.621634] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+[    3.642488] TCP established hash table entries: 16384 (order: 5, 131072 bytes, linear)
+[    3.660521] TCP bind hash table entries: 16384 (order: 7, 524288 bytes, linear)
+[    3.676490] TCP: Hash tables configured (established 16384 bind 16384)
+[    3.691602] MPTCP token hash table entries: 2048 (order: 4, 49152 bytes, linear)
+[    3.709655] UDP hash table entries: 1024 (order: 3, 32768 bytes, linear)
+[    3.726864] UDP-Lite hash table entries: 1024 (order: 3, 32768 bytes, linear)
+[    3.745899] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[    3.761771] NET: Registered PF_XDP protocol family
+[    3.775412] PCI: CLS 0 bytes, default 64
+[    3.782794] Trying to unpack rootfs image as initramfs...
+[    3.798916] kvm [1]: HYP mode not available
+[    3.814078] Initialise system trusted keyrings
+[    3.836690] Key type blacklist registered
+[    3.860730] workingset: timestamp_bits=42 max_order=19 bucket_order=0
+[    3.888846] zbud: loaded
+[    3.905121] fuse: init (API version 7.41)
+[    3.927101] integrity: Platform Keyring initialized
+[    3.956959] integrity: Machine keyring initialized
+[    4.016658] Key type asymmetric registered
+[    4.040505] Asymmetric key parser 'x509' registered
+[    4.300032] Freeing initrd memory: 25108K
+[    4.337137] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 245)
+[    4.355461] io scheduler mq-deadline registered
+[    4.369681] ledtrig-cpu: registered to indicate activity on CPUs
+[    4.386349] ACPI: \_SB_.L002: Enabled at IRQ 37
+[    4.398882] ACPI: \_SB_.L003: Enabled at IRQ 38
+[    4.420694] shpchp 0000:00:1e.0: HPC vendor_id 1b36 device_id 1 ss_vid 0 ss_did 0
+[    4.481380] shpchp 0000:00:1f.0: HPC vendor_id 1b36 device_id 1 ss_vid 0 ss_did 0
+[    4.527073] shpchp: Standard Hot Plug PCI Controller Driver version: 0.4
+[    4.546470] input: Power Button as /devices/LNXSYSTM:00/LNXSYBUS:00/PNP0C0C:00/input/input0
+[    4.569276] ACPI: button: Power Button [PWRB]
+[    4.581820] virtio-pci 0000:00:03.0: enabling device (0000 -> 0003)
+[    4.613671] ACPI: \_SB_.L001: Enabled at IRQ 36
+[    4.624108] virtio-pci 0000:00:05.0: enabling device (0005 -> 0007)
+[    4.652899] ACPI: \_SB_.L000: Enabled at IRQ 35
+[    4.663582] virtio-pci 0000:00:08.0: enabling device (0005 -> 0007)
+[    4.695859] virtio-pci 0000:00:12.0: enabling device (0000 -> 0003)
+[    4.726620] Serial: 8250/16550 driver, 4 ports, IRQ sharing enabled
+[    4.742538] Serial: AMBA driver
+[    4.750936] msm_serial: driver initialized
+[    4.764435] SuperH (H)SCI(F) driver initialized
+[    4.905617] mousedev: PS/2 mouse device common for all mice
+[    4.920952] rtc-efi rtc-efi.0: registered as rtc0
+[    4.932759] rtc-efi rtc-efi.0: setting system clock to 2026-11-17T17:35:47 UTC (1794936947)
+[    4.956860] No ACPI PMU IRQ for CPU0
+[    4.965751] NET: Registered PF_INET6 protocol family
+[    4.986167] Segment Routing with IPv6
+[    4.995448] In-situ OAM (IOAM) with IPv6
+[    5.005481] mip6: Mobile IPv6
+[    5.011142] NET: Registered PF_PACKET protocol family
+[    5.023655] mpls_gso: MPLS GSO support
+[    5.039632] registered taskstats version 1
+[    5.048872] Loading compiled-in X.509 certificates
+[    5.081682] Loaded X.509 cert 'Build time autogenerated kernel key: 3ab51d028bcd3a6bc9dcb3bd39fe728d90affb15'
+[    5.110103] Demotion targets for Node 0: null
+[    5.117570] Key type .fscrypt registered
+[    5.125804] Key type fscrypt-provisioning registered
+[    5.147880] Key type encrypted registered
+[    5.157384] AppArmor: AppArmor sha256 policy hashing enabled
+[    5.168424] ima: secureboot mode disabled
+[    5.176721] ima: No TPM chip found, activating TPM-bypass!
+[    5.197404] ima: Allocated hash algorithm: sha256
+[    5.214436] ima: No architecture policies found
+[    5.223386] evm: Initialising EVM extended attributes:
+[    5.235574] evm: security.selinux
+[    5.241099] evm: security.SMACK64 (disabled)
+[    5.251435] evm: security.SMACK64EXEC (disabled)
+[    5.263161] evm: security.SMACK64TRANSMUTE (disabled)
+[    5.274876] evm: security.SMACK64MMAP (disabled)
+[    5.285635] evm: security.apparmor
+[    5.293349] evm: security.ima
+[    5.300370] evm: security.capability
+[    5.309295] evm: HMAC attrs: 0x1
+[    5.392676] clk: Disabling unused clocks
+[    5.412768] PM: genpd: Disabling unused power domains
+[    5.449091] Freeing unused kernel memory: 3136K
+[    5.488775] Checked W+X mappings: passed, no W+X pages found
+[    5.536604] Run /init as init process
+[    5.545142]   with arguments:
+[    5.552812]     /init
+[    5.557811]     ---
+[    5.562853]   with environment:
+[    5.571353]     HOME=/
+[    5.576661]     TERM=linux
+[    5.583415]     auto=true
+[    5.590441]     priority=critical
+[    5.602639]     preseed/file=/cdrom/preseed.cfg
+[    5.970769] Free page reporting enabled
+[    6.036508] SCSI subsystem initialized
+[    6.049388] ACPI: bus type USB registered
+[    6.063404] virtio_scsi virtio1: 1/0/0 default/read/poll queues
+[    6.076351] usbcore: registered new interface driver usbfs
+[    6.106803] usbcore: registered new interface driver hub
+[    6.121253] scsi host0: Virtio SCSI HBA
+[    6.144800] usbcore: registered new device driver usb
+[    6.163023] scsi 0:0:0:0: Direct-Access     QEMU     QEMU HARDDISK    2.5+ PQ: 0 ANSI: 5
+[    6.209705] ehci-pci 0000:00:01.0: EHCI Host Controller
+[    6.225634] ehci-pci 0000:00:01.0: new USB bus registered, assigned bus number 1
+[    6.250596] ehci-pci 0000:00:01.0: irq 45, io mem 0x10040000
+[    6.273344] scsi 0:0:0:1: CD-ROM            QEMU     QEMU CD-ROM      2.5+ PQ: 0 ANSI: 5
+[    6.294142] ehci-pci 0000:00:01.0: USB 2.0 started, EHCI 1.00
+[    6.313222] usb usb1: New USB device found, idVendor=1d6b, idProduct=0002, bcdDevice= 6.12
+[    6.330291] usb usb1: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[    6.344317] usb usb1: Product: EHCI Host Controller
+[    6.352165] usb usb1: Manufacturer: Linux 6.12.107+deb13-arm64 ehci_hcd
+[    6.366054] usb usb1: SerialNumber: 0000:00:01.0
+[    6.395660] hub 1-0:1.0: USB hub found
+[    6.413291] hub 1-0:1.0: 6 ports detected

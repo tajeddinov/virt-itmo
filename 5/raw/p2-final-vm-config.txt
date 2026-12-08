@@ -1,0 +1,20 @@
+update VM 100: -boot order=scsi0 -scsi1 none,media=cdrom
+agent: enabled=1
+arch: aarch64
+bios: ovmf
+boot: order=scsi0
+cores: 1
+cpu: host
+efidisk0: local-lvm:vm-100-disk-0,efitype=4m,size=64M
+machine: virt
+memory: 2048
+meta: creation-qemu=11.0.3,ctime=1794935963
+name: TadzheddinovRamil
+net0: virtio=BC:24:11:1C:CB:7B,bridge=vmbr1
+scsi0: local-lvm:vm-100-disk-1,size=32G
+scsi1: none,media=cdrom
+scsihw: virtio-scsi-pci
+serial0: socket
+smbios1: uuid=aaebad67-165f-475a-a5d9-af8f45ee2b27
+sockets: 1
+vga: serial0

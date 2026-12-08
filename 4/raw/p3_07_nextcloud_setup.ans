@@ -1,0 +1,42 @@
+[1m[32mramil@lima-lxd[0m:[1m[34m~[0m$ lxc exec NextCloud -- sudo -u www-data php /var/www/html/nextcloud/occ maintenance:install --database=
+sqlite --admin-user=admin --admin-pass=Lab4Admin2026
+Nextcloud was successfully installed
+[1m[32mramil@lima-lxd[0m:[1m[34m~[0m$ lxc exec NextCloud -- sudo -u www-data php /var/www/html/nextcloud/occ config:system:set trusted_domai
+ns 1 --value=localhost
+[32mSystem config value trusted_domains => 1 set to string localhost[39m
+[1m[32mramil@lima-lxd[0m:[1m[34m~[0m$ lxc config device add NextCloud web proxy listen=tcp:0.0.0.0:8082 connect=tcp:127.0.0.1:80
+Device web added to NextCloud
+[1m[32mramil@lima-lxd[0m:[1m[34m~[0m$ curl -s -o /dev/null -w "%{http_code} %{redirect_url}\n" localhost:8082/nextcloud/
+200
+[1m[32mramil@lima-lxd[0m:[1m[34m~[0m$
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,42 @@
+[1m[32mramil@lima-lxd[0m:[1m[34m~[0m$ lxc exec MC -- apt-get update -qq
+[1m[32mramil@lima-lxd[0m:[1m[34m~[0m$ lxc exec MC -- apt-get install -y -qq mc > /dev/null
+dpkg-preconfigure: unable to re-open stdin: No such file or directory
+
+No services need to be restarted.
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+[1m[32mramil@lima-lxd[0m:[1m[34m~[0m$ lxc exec MC -- mc --version | head -1
+GNU Midnight Commander 4.8.30
+[1m[32mramil@lima-lxd[0m:[1m[34m~[0m$
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,1 @@
+update VM 100: -freeze 1 -vga serial0

@@ -1,0 +1,11 @@
+* text=auto
+
+*.docx binary
+*.pdf binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+
+# Preserve captured terminal output, including original line endings and spaces.
+4/raw/** -text whitespace=-trailing-space
+5/raw/** -text whitespace=-trailing-space

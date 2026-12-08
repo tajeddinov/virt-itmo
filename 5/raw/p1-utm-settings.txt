@@ -1,0 +1,8 @@
+VM: Proxmox-Lab5
+Backend: Apple
+Architecture: aarch64
+CPU: 4
+RAM MiB: 8192
+UEFI: True
+NIC 0: Shared, MAC 02:05:00:00:00:01
+NIC 1: Host, MAC 02:05:00:00:00:02

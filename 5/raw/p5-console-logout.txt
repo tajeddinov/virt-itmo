@@ -1,0 +1,11 @@
+spawn ssh -tt -F ssh_config pve-lab5 qm terminal 100
+
+
+starting serial terminal on interface serial0 (press Ctrl+O to exit)
+
+[?2004l[?2004hroot@debian-lab5:~# exit
+[?2004llogout
+[!p]104[?7h[6n[32766;32766H[6n[!p]104[?7h[6n[32766;32766H[6n[!p]104[?7h[6n[32766;32766H[6n
+Debian GNU/Linux 13 debian-lab5 ttyAMA0
+
+debian-lab5 login: Connection to 192.168.64.4 closed.

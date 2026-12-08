@@ -1,0 +1,42 @@
+[1m[32mramil@lima-lxd[0m:[1m[34m~[0m$ lxc delete MC --force
+[1m[32mramil@lima-lxd[0m:[1m[34m~[0m$ lxc list -c t
++-----------+
+|   TYPE    |
++-----------+
+| CONTAINER |
++-----------+
+| CONTAINER |
++-----------+
+[1m[32mramil@lima-lxd[0m:[1m[34m~[0m$ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,25 @@
+spawn ssh -tt -F ssh_config pve-lab5 qm terminal 100
+
+
+starting serial terminal on interface serial0 (press Ctrl+O to exit)
+
+debian-lab5 login: root
+Password:~# apt update && apt install -y openssh-server traceroute && systemctl enable --now ssh
+[?2004l[33m0% [Working][0m            Hit:1 http://deb.debian.org/debian trixie InRelease
+[33m0% [Waiting for headers][0m                        Hit:2 http://security.debian.org/debian-security trixie-security InRelease
+[33m0% [Waiting for headers][0m                        Hit:3 http://deb.debian.org/debian trixie-updates InRelease
+[33m                        0% [Working][0m[33m0% [Working][0m[33m0% [Working][0m[33m20% [Working][0m             Reading package lists... 0%Reading package lists... 0%Reading package lists... 0%Reading package lists... 59%Reading package lists... 59%Reading package lists... 95%Reading package lists... 95%Reading package lists... 98%Reading package lists... 98%Reading package lists... 99%Reading package lists... 99%Reading package lists... 99%Reading package lists... 99%Reading package lists... 99%Reading package lists... 99%                             Building dependency tree... 0%Building dependency tree... 0%Building dependency tree... 0%Building dependency tree... 50%Building dependency tree... 50%                                Reading state information... 0%Reading state information... 0%                                [1m9 packages can be upgraded. Run 'apt list --upgradable' to see them.
+[0mReading package lists... 0%Reading package lists... 100%                              Building dependency tree... 0%Building dependency tree... 0%Building dependency tree... 50%Building dependency tree... 50%                                Reading state information... 0%Reading state information... 0%                                openssh-server is already the newest version (1:10.0p1-7+deb13u4).
+traceroute is already the newest version (1:2.1.6-1).
+Summary:
+  Upgrading: 0, Installing: 0, Removing: 0, Not Upgrading: 9
+Synchronizing state of ssh.service with SysV service script with /usr/lib/systemd/systemd-sysv-install.
+Executing: /usr/lib/systemd/systemd-sysv-install enable ssh
+[   80.747398] systemd-ssh-generator[717]: Failed to query local AF_VSOCK CID: Cannot assign requested address
+[   81.048044] systemd-ssh-generator[743]: Failed to query local AF_VSOCK CID: Cannot assign requested address
+[   81.214492] systemd-ssh-generator[767]: Failed to query local AF_VSOCK CID: Cannot assign requested address
+[?2004hroot@debian-lab5:~# systemctl status ssh --no-pager; ss -tlnp | grep ':22'
+[?2004l[0;1;32msend: spawn id exp5 not open
+    while executing
+"send "exit\r""
+    (file ".local/debian-root-console.exp" line 16)

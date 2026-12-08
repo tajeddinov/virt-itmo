@@ -1,0 +1,42 @@
+[1m[32mramil@lima-lxd[0m:[1m[34m~[0m$ sudo snap set lxd ui.enable=true
+[1m[32mramil@lima-lxd[0m:[1m[34m~[0m$ sudo systemctl reload snap.lxd.daemon
+[1m[32mramil@lima-lxd[0m:[1m[34m~[0m$ lxc config get core.https_address
+:8443
+[1m[32mramil@lima-lxd[0m:[1m[34m~[0m$ openssl req -x509 -newkey rsa:2048 -nodes -keyout lxd-ui.key -out lxd-ui.crt -days 365 -subj "/CN=lxd-
+ui" 2>/dev/null
+[1m[32mramil@lima-lxd[0m:[1m[34m~[0m$ lxc config trust add lxd-ui.crt
+[1m[32mramil@lima-lxd[0m:[1m[34m~[0m$ lxc config trust list
++--------+------------+---------------+--------------+-------------------------------+-------------------------------+
+|  TYPE  |    NAME    |  COMMON NAME  | FINGERPRINT  |          ISSUE DATE           |          EXPIRY DATE          |
++--------+------------+---------------+--------------+-------------------------------+-------------------------------+
+| client | lxd-ui.crt | lxd-ui        | e4f7a75b769f | Oct 23, 2026 at 11:31am (UTC) | Oct 23, 2027 at 11:31am (UTC) |
++--------+------------+---------------+--------------+-------------------------------+-------------------------------+
+| client | macbook2   | ramil@macbook | b8f1826a852d | Oct 23, 2026 at 11:22am (UTC) | Oct 20, 2036 at 11:22am (UTC) |
++--------+------------+---------------+--------------+-------------------------------+-------------------------------+
+[1m[32mramil@lima-lxd[0m:[1m[34m~[0m$
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

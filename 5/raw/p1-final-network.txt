@@ -1,0 +1,61 @@
+pve-manager/9.2.9/aa93fdab516e230b (running kernel: 7.0.14-6-pve)
+Linux pve-lab5 7.0.14-6-pve #1 SMP PREEMPT_DYNAMIC PMX 7.0.14-6 (2026-07-20T14:45Z) aarch64 GNU/Linux
+crw-rw---- 1 root kvm 10, 232 Nov 17 20:41 /dev/kvm
+[    0.054103] kvm [1]: GICv3 sysreg trapping enabled ([G0G1C], reduced performance)
+lo               UNKNOWN        00:00:00:00:00:00 <LOOPBACK,UP,LOWER_UP> 
+nic0             UP             02:05:00:00:00:01 <BROADCAST,MULTICAST,UP,LOWER_UP> 
+nic1             UP             02:05:00:00:00:02 <BROADCAST,MULTICAST,UP,LOWER_UP> 
+vmbr0            UP             02:05:00:00:00:01 <BROADCAST,MULTICAST,UP,LOWER_UP> 
+vmbr1            UP             02:05:00:00:00:02 <BROADCAST,MULTICAST,UP,LOWER_UP> 
+tap100i0         UNKNOWN        36:9b:5f:2f:37:0c <BROADCAST,MULTICAST,PROMISC,UP,LOWER_UP> 
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+nic0             UP             
+nic1             UP             
+vmbr0            UP             192.168.64.4/24 fe80::5:ff:fe00:1/64 
+vmbr1            UP             10.10.10.1/24 fe80::5:ff:fe00:2/64 
+tap100i0         UNKNOWN        
+77.88.8.8 via 192.168.64.1 dev vmbr0 src 192.168.64.4 uid 0 
+    cache 
+default via 192.168.64.1 dev vmbr0 proto kernel onlink 
+10.10.10.0/24 dev vmbr1 proto kernel scope link src 10.10.10.1 
+192.168.64.0/24 dev vmbr0 proto kernel scope link src 192.168.64.4 
+auto lo
+iface lo inet loopback
+
+iface nic0 inet manual
+
+auto vmbr0
+iface vmbr0 inet static
+	address 192.168.64.4/24
+	gateway 192.168.64.1
+	bridge-ports nic0
+	bridge-stp off
+	bridge-fd 0
+
+auto nic1
+iface nic1 inet manual
+
+
+source /etc/network/interfaces.d/*
+
+auto vmbr1
+iface vmbr1 inet static
+    address 10.10.10.1/24
+    bridge-ports nic1
+    bridge-stp off
+    bridge-fd 0
+    post-up iptables -t nat -A POSTROUTING -s '10.10.10.0/24' -o vmbr0 -j MASQUERADE
+    post-down iptables -t nat -D POSTROUTING -s '10.10.10.0/24' -o vmbr0 -j MASQUERADE
+net.ipv4.ip_forward=1
+net.ipv4.ip_forward = 1
+-P POSTROUTING ACCEPT
+-A POSTROUTING -s 10.10.10.0/24 -o vmbr0 -j MASQUERADE
+search lab.internal
+nameserver 1.1.1.1
+               Local time: Tue 2026-11-17 20:44:03 MSK
+           Universal time: Tue 2026-11-17 17:44:03 UTC
+                 RTC time: Tue 2026-11-17 17:44:03
+                Time zone: Europe/Moscow (MSK, +0300)
+System clock synchronized: yes
+              NTP service: active
+          RTC in local TZ: no

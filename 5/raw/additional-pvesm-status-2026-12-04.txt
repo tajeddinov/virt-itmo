@@ -1,0 +1,3 @@
+Name             Type     Status     Total (KiB)      Used (KiB) Available (KiB)        %
+local             dir     active        26598372         5412732        19809180   20.35%
+local-lvm     lvmthin     active        20914176         2488786        18425389   11.90%

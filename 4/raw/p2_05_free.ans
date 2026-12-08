@@ -1,0 +1,42 @@
+[1m[32mramil@lima-lxd[0m:[1m[34m~[0m$ lxc exec Big -- free -m
+               total        used        free      shared  buff/cache   available
+Mem:             300          61         226           0          11         238
+Swap:              0           0           0
+[1m[32mramil@lima-lxd[0m:[1m[34m~[0m$ lxc exec Big -- nproc
+2
+[1m[32mramil@lima-lxd[0m:[1m[34m~[0m$ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
